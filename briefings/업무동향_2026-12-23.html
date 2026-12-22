@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>업무동향 브리핑 · 2026-12-23</title>
+<style>
+  :root{
+    /* 노트(종이) 테마 — 저시력 사용자도 편하게 읽을 수 있도록 고대비 우선 */
+    --bg: #f6f2e7;         /* 종이 바탕 */
+    --bg-raised: #fffdf7;  /* 카드/입력요소용 밝은 종이 */
+    --fg: #14100c;         /* 본문 검정 */
+    --fg-dim: #4a453e;     /* 보조 텍스트 (충분한 대비 유지) */
+    --rule: #d9d0ba;       /* 종이 괘선/구분선 */
+    --accent: #35507a;     /* 표식용 (텍스트 색상에는 쓰지 않음) */
+    --clear: #2f6b46;      /* 이상무 */
+    --active: #94620a;     /* 확인 필요 */
+
+    --font-display: 'Malgun Gothic', '맑은 고딕', Georgia, serif;
+    --font-body: 'Malgun Gothic', '맑은 고딕', -apple-system, sans-serif;
+    --font-mono: Consolas, 'Courier New', monospace;
+  }
+
+  *{ box-sizing: border-box; }
+  html, body{ margin:0; padding:0; }
+  html{ -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body{
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--fg);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color: inherit; }
+
+  .page{
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 22px 64px;
+  }
+
+  .kicker{
+    display:flex; align-items:center; gap:10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .kicker::before{
+    content:"";
+    width: 8px; height: 8px;
+    background: var(--accent);
+    display:inline-block;
+  }
+  h1{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 1.18;
+    margin: 0 0 4px;
+  }
+  .sub{
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    color: var(--fg-dim);
+    margin-bottom: 24px;
+  }
+  .meta{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--fg-dim);
+    margin-bottom: 22px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* ---------- 오늘의 신호 요약 (시그니처) ---------- */
+  .signal-row{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 26px;
+  }
+  .signal-chip{
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 8px 12px;
+    background: var(--bg-raised);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--fg-dim);
+    flex: 1 1 140px;
+  }
+  .signal-chip .dot{
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex: none;
+    background: var(--fg-dim);
+  }
+  .signal-chip.clear{ border-left-color: var(--clear); }
+  .signal-chip.clear .dot{ background: var(--clear); }
+  .signal-chip.active{ border-left-color: var(--active); }
+  .signal-chip.active .dot{ background: var(--active); }
+  .signal-chip .label{ color: var(--fg); }
+  .signal-chip .status{ color: var(--fg-dim); margin-left: auto; white-space: nowrap; }
+
+  /* ---------- 달력 ---------- */
+  
+  
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  /* ---------- 본문 (노트 카드) ---------- */
+  .content{
+    position: relative;
+    font-size: 13pt;
+    line-height: 1.85;
+    white-space: normal;
+    color: var(--fg);
+    background: var(--bg-raised);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 22px 20px 24px 30px;
+    overflow-wrap: anywhere;
+    overflow-x: hidden;
+    min-width: 0;
+  }
+  /* 노트 느낌: 왼쪽 여백선 */
+  .content::before{
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: 18px;
+    width: 1px;
+    background: var(--rule);
+  }
+  .content p{
+    margin: 0;
+    /* 긴 URL 등이 박스를 벗어나지 않도록 강제 줄바꿈 */
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
+  }
+
+  /* 상위항목: 큰 분류 (📰 🏫 ⚖️ 📣) — 15pt, 굵게 */
+  .content p.section-head{
+    font-weight: 700;
+    font-size: 15pt;
+    color: var(--fg);
+    margin-top: 28px;
+    margin-bottom: 8px;
+    padding-left: 10px;
+    border-left: 4px solid var(--accent);
+  }
+  .content p.section-head:first-child{ margin-top: 0; }
+
+  /* 중위항목: 개별 사례 (▶ ...) — 13pt, 굵게 */
+  .content p.item-top{
+    font-weight: 600;
+    font-size: 13pt;
+    color: var(--fg);
+    margin-top: 14px;
+  }
+
+  /* 하위항목: 세부 내용 (  - ...) — 11pt, 보통 굵기, 들여쓰기 */
+  .content p.item-sub{
+    font-weight: 400;
+    font-size: 11pt;
+    color: var(--fg-dim);
+    padding-left: 1.4em;
+    margin-top: 2px;
+  }
+
+  .content p.item-top a,
+  .content p.item-sub a,
+  .content p a{
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .content p a:visited{ color: #6a4f8a; }
+  .content .divider{ height: 0; margin: 18px 0; border-top: 1px solid var(--rule); }
+  .content .footer-link{ background: var(--bg-raised); }
+
+  .footer-link{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 32px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-decoration: none;
+    padding: 9px 14px;
+    border: 1px solid var(--rule);
+    color: var(--fg);
+  }
+  .footer-link:hover{ border-color: var(--accent); color: var(--accent); }
+
+  .status{ font-family: var(--font-mono); font-size: 13px; padding: 14px 0; color: var(--fg-dim); }
+  .status.error{ color: #a3271e; }
+
+  
+  @keyframes pulse{ 0%,100%{ opacity: 0.5; } 50%{ opacity: 1; } }
+  @media (prefers-reduced-motion: reduce){ .skeleton{ animation: none; } }
+
+  @media (max-width: 480px){
+    .page{ padding: 30px 16px 48px; }
+    h1{ font-size: 25px; }
+    .signal-chip{ flex-basis: 100%; }
+  }
+
+  .page{ position: relative; }
+  @media (max-width: 480px){
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="kicker">업무동향 브리핑</div>
+  <h1>유초등특수교육과 업무동향</h1>
+  <div class="sub">뉴스 · 타시도 정책 · 법령동향 · 언론 모니터링</div>
+  <div class="meta">2026.12.23 (수)</div>
+
+  <div class="content" id="content">
+<pre id="raw" style="display:none">전북특별자치도교육청 유초등특수교육과 일일 업무동향
+기준일 : 2026-12-23 (수)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. 📰 주요 동향
+
+▶ 교육부·한국교육학술정보원, 인공지능 기반 한국어교육 시스템 '모두의 한국어' 전면 개방(12. 22.) — 126개 언어 번역·'학부모 회원' 신설
+  - 내용 : 12. 14.부터 에듀넷 가입 없이 '모두의 한국어'에서 바로 회원가입이 가능해졌고, 전자우편 본인인증을 도입해 해외 거주 학습자와 국내 외국인 학부모도 가입할 수 있게 됐다. 자녀의 한국어 수준·학습시간·과제 제출률을 확인하는 '학부모 회원' 유형이 신설됐고 번역 기능은 126개 언어를 지원하며, 총 1,950차시 학습콘텐츠를 제공한다. 12. 13. 이전 가입자는 2027. 3. 31.까지 계정을 전환하면 기존 학습 이력이 유지되고, 교육기관 전자서명 인증서(EPKI)가 없는 강사도 부담임 지정으로 학생 학습을 관리할 수 있다. 2027년에는 모바일 웹 개발과 중학생 대상 콘텐츠 확충을 추진한다.
+  - 관련업무 : 유아교육과정팀(언어·문화다양성 교육), 초등장학팀(초등 한글책임교육), 초등교육과정팀(교육과정 재구성)
+  - 시사점 : 도내 이주배경 유아·초등학생 보호자가 모국어로 자녀 학습 현황을 확인할 수 있게 된 만큼, 계정 전환 안내와 부담임 지정 절차를 3월 학기 시작 전 유치원·초등 담임에게 정리해 안내할 필요가 있다.
+  - 링크 : https://www.hangyo.com/news/article.html?no=110510
+
+▶ 국회 'AI시대 새로운 교육 및 평가 전환' 토론회(12. 22.) — 서·논술형 공동 설계·채점의 '정규 업무화' 제안
+  - 내용 : 강경숙 국회 교육위원회 의원 주최로 교육부·국가교육위원회·시도교육청 관계자와 교원·학부모가 참석했다. 교과협의회의 공동 설계·채점을 근무시간 내 정규 업무로 보장하고 교사 1인당 담당 학생 수와 수업시수를 재검토하자는 제안이 나왔으며, AI 활용 능력과 학생 본인의 이해도를 분리해 평가하는 방안(AI 대화 내용 제출, 새로운 조건에서의 해결 과정 설명, AI 없이 진행하는 구술·퀴즈)이 제시됐다. 경기 모담중 2학년 국어 정기시험 사례에서는 학생 223명 대상 설문 결과 논술형 채점이 '매우 정확하고 공정했다' 72.6%, '정확하고 공정했다' 27.4%로 나타났다.
+  - 관련업무 : 초등교육과정팀(학생평가, 서·논술형 평가, 학업성적관리시행지침, 수업혁신)
+  - 시사점 : 서·논술형 평가 확대의 관건이 채점 기법보다 채점 시간 확보라는 점이 재확인된 만큼, 초등 학업성적관리시행지침과 교육과정 운영계획에 동학년 공동 출제·채점 시간을 명시하는 방안을 검토할 만하다.
+  - 링크 : https://www.hangyo.com/news/article.html?no=110516
+
+▶ 2026년 유보통합 결산 — 무상교육·보육은 확대, 관리체계·교사자격·재원은 이견만 확인(12. 20.)
+  - 내용 : 2030년까지 영유아 교육·보육을 일원화하는 목표가 확정됐고 올해 3월부터 무상교육·보육 지원이 4~5세까지 확대돼 약 50만 3천 명이 대상이 됐다. 교사 1인당 아동 수 기준 완화는 2028년까지 2세 영아반으로 확대할 계획이며 올해 관련 예산은 약 5,320억 원이다. 반면 관리체계·교사 자격·재원 구조는 결론에 이르지 못했고, 보육사무는 교육부로 이관됐으나 예산은 확보되지 않아 신규 소요가 약 5조 원으로 분석된다. 국가교육위원회의 '2028~2037 국가교육발전계획' 시안에 담길 유보통합 내용이 다음 분수령으로 지목됐다.
+  - 관련업무 : 유보통합팀(유보통합 기본계획·중장기 계획, 통합교원자격체계, 영유아학교 시범기관), 학사지원팀(유아학비·보육료)
+  - 시사점 : 교사 자격 통합이 내년에도 교착될 가능성이 큰 만큼, 전북형 영유아학교·거점 돌봄기관(다봄) 시범사업은 자격체계 확정을 전제하지 않는 운영 모델로 설계해 두는 편이 안전하다.
+  - 링크 : https://www.edpl.co.kr/news/articleView.html?idxno=22359
+
+▶ 2025년 장애인식개선교육 이행률 92.5%·각급 학교 99.0% — '실시 여부'를 넘어선 효과 점검 과제 제기(12. 22.)
+  - 내용 : 보건복지부 2026. 12. 실적점검 기준 의무대상기관 44,878곳 중 41,523곳(92.5%)이 교육을 이행했고 각급 학교는 99.0%였다. 2007~2024년 초·중·고 장애이해교육 중재연구 38편을 분석한 결과 가장 많이 측정된 성과는 비장애학생의 장애수용태도였고, 해외 메타분석에서는 장애인과 직접 접촉하는 활동을 포함한 교육의 효과크기가 0.55표준편차로 나타났다. 유엔 장애인권리협약 심의는 2022년 당사자가 참여하는 권리교육과 그 결과 점검을 권고한 바 있다.
+  - 관련업무 : 특수교육팀(장애학생 인권, 통합교육·정다운학교, 인권지원단)
+  - 시사점 : 이행률이 사실상 포화 상태이므로, 도내 장애이해교육 점검을 실시 실적 집계에서 당사자 참여형 설계 여부와 수업 후 학교 환경 개선 실적을 함께 보는 지표로 전환할 여지가 있다.
+  - 링크 : https://www.ablenews.co.kr/news/articleView.html?idxno=235136
+
+▶ 경인교육대학교, 초등 방과후 강사 대상 'X+AI 과정' 겨울학기 도입(12. 22.)
+  - 내용 : 경인교대 AI교육연구소가 코딩·미술·창의과학·체육 등 분야별 학습활동과 수업콘텐츠 제작에 AI를 접목한 융합 연수를 겨울학기부터 본격 도입한다. 가을학기(9~12월)에는 인천·경기권역에서 약 420명이 참여해 376명이 이수했으며, 공통역량 1개 과정과 전문역량 6개 과정으로 운영하면서 '관계 형성 및 상담 기초', '학생 참여형 교실 만들기'를 새로 넣었다. 강사가 직접 설계한 수업을 시연하고 동료·전문가 피드백을 받는 마이크로티칭도 실시했다.
+  - 관련업무 : 유아교육과정팀(유치원 방과후 과정, 특성화프로그램), 특수교육팀(특수교육대상자 늘봄학교 지원인력)
+  - 시사점 : 교대와 연계한 방과후·늘봄 강사 연수 모델로, 도내 유치원 방과후 특성화 강사와 늘봄실무사 연수 설계 시 '분야별 전문역량 + 마이크로티칭' 구성을 참고할 수 있다.
+  - 링크 : https://www.hangyo.com/news/article.html?no=110515
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+2. 🏫 타시도 정책 참고
+
+▶ 전남광주통합특별시교육청 · 2026년 늘봄학교 성과보고회 및 2027년 늘봄학교 운영계획 설명회
+  - 내용 : 12. 21. 광주시민협치진흥원에서 학교장·늘봄연구사·학부모 모니터링단 등 300여 명이 참석한 가운데 열렸다. 올해 초등학교 154개교에서 맞춤형 교육프로그램 1,256개와 방과후교육프로그램 4,949개를 운영하고 초등돌봄교실 296실을 지원했으며, 북구·서구 거점돌봄교육센터가 주말돌봄을, 민간위탁 거점늘봄센터 6곳이 함께 운영됐다. 계속 참여 의향은 방과후교육 91.8%, 돌봄교실 98.2%였다.
+  - 적용점 : 성과보고회와 다음 해 운영계획 설명·질의응답을 한자리에 묶고 학부모 모니터링단을 참석시키는 방식, 그리고 광주계림초가 시간제 돌봄교실로 대기수요를 해소한 사례는 전북형 거점 돌봄기관(다봄) 운영과 초등돌봄 대기 관리에 바로 가져올 수 있다.
+  - 링크 : https://ibabynews.com/news/articleView.html?idxno=158659
+
+▶ 충청남도교육청 · 2027 특수교육 운영을 위한 교육공동체 생각 나눔 자리
+  - 내용 : 12. 22. 아산에서 특수학교(급) 교사와 특수교육대상학생 보호자가 참석해, 사전 설문으로 수렴한 현장 의견을 공유한 뒤 학교별 대표 보호자·교사가 지역별 경험과 2026년 운영의 개선점을 발표하고 모둠별 자유 토론을 진행했다. 수렴한 의견은 2027학년도 특수교육 운영과 사업에 반영한다.
+  - 적용점 : 사전 설문 → 보호자·교사 공동 발표 → 모둠 토론을 한 자리에 묶은 구조로, 전북 특수교육운영계획 수립 전 통합교육지원단과 학부모 의견수렴을 별도 창구로 받던 방식을 합동 협의 형태로 바꿀 때 참고할 수 있다.
+  - 링크 : https://ccdailynews.com/news/articleView.html?idxno=2458025
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+3. ⚖️ 법령·조례 동향
+
+▶ 「학교안전사고 예방 및 보상에 관한 법률」 일부개정법률안(국회 교육위원회 대안, 의안번호 미확인)
+  - 내용 : 교직원의 책임 면제를 원칙으로 두고 안전사고관리 지침을 현저히 위반하는 등 고의 또는 중과실이 있는 경우만 예외로 하며, 형법 제268조(업무상과실·중과실치사상)에 따른 형사책임도 면책 범위에 포함했다. 교육감이 학교 밖 교육활동 지원센터(체험학습 컨설팅, 사전답사·안전점검, 사고 시 현장 지원, 보조인력 배치·관리·연수)를 설치·운영할 수 있는 재량 규정을 두고 세부 사항은 시·도 조례로 정하도록 했으며, 보조인력 지원 범위를 '배치'에서 '배치 및 운영'으로 넓혔다. 2026. 4.~8. 발의된 5건을 통합한 위원회 대안으로, 본회의 통과·공포 후 3개월이 지난 날부터 시행된다.
+  - 영향 : 지원센터 설치가 교육감 재량이어서, 전북이 설치할 경우 도의회 조례 제정과 함께 유치원·초등·특수 현장체험학습 지원과 보조인력 운영의 소관 정리가 필요하다.
+  - 링크 : https://edujb.com/news/articleView.html?idxno=10343
+
+▶ 「교육부와 그 소속기관 직제」 및 같은 법 시행규칙 일부개정령안(입법예고 12. 16., 조항 미확인)
+  - 내용 : 교원교육자치지원관을 교육공동체지원관으로 개편하고, 교원정책과가 맡던 교육활동 보호 업무를 분리해 학교 민원처리 체계 구축까지 담당하는 교육공동체협력과를 신설한다. 학교폭력대책과와 학생정서지원과는 학생보호정책과로 통합하며 2027. 1. 1. 시행 예정이다. 신설 과는 2029. 9. 30.까지 평가대상 조직, 증원 인력은 2028. 12. 31.까지 한시 정원이다.
+  - 영향 : 학교폭력·학생정서 지원의 교육부 창구가 하나로 합쳐지므로, 내년 초 유·초·특수 대상 사업 협의와 공모 일정 확인 시 변경된 부서를 기준으로 삼아야 한다.
+  - 링크 : https://www.hangyo.com/news/article.html?no=110473
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+4. 📣 전북 지역 보도
+
+▶ 위기징후 발견부터 학급 복귀 뒤 상담까지…전북 60개교, 내년 3월부터 학업중단 예방 지원 · 전북미래교육신문
+  - 논조 : 중립 — 2027학년도 학업중단 예방 집중지원학교 공모 내용(초·중·고 60개교, 학교당 200만 원, 신청 28일 마감, 심사 2027. 1. 13., 결과 1. 20.)을 사실 위주로 전달했다.
+  - 대응 : 위기학생 발굴 근거로 장기결석 학생 관리 자료를 쓰는 만큼, 유·초등 장기 미인정 결석 관리 자료와의 연계 방식을 민주시민교육과와 사전 확인할 것.
+  - 링크 : https://edujb.com/news/articleView.html?idxno=10349
+
+▶ 블록을 무너뜨리는 아이를 보며, 교사는 무엇을 기다릴까(도내 유아교사 양성과정 인터뷰) · 전북미래교육신문
+  - 논조 : 호의적 — 유아의 놀이를 관찰·해석하고 기다리는 역량을 중심에 둔 양성과정을 긍정적으로 조명했다.
+  - 대응 : 대응 불필요
+  - 링크 : https://edujb.com/news/articleView.html?idxno=10313
+</pre>
+  </div>
+</div>
+
+<script>
+(function(){
+  const SECTIONS = ["📰", "🏫", "⚖️", "📣"];
+
+  function escapeHtml(str){
+    return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+              .replace(/"/g,"&quot;").replace(/'/g,"&#039;");
+  }
+
+  function linkifyHtml(escapedLine){
+    return escapedLine.replace(/(https?:\/\/[^\s<]+)/g, function(url){
+      const m = url.match(/[),.:;!?]+$/);
+      const trailing = m ? m[0] : "";
+      const clean = trailing ? url.slice(0, -trailing.length) : url;
+      return '<a href="' + clean + '" target="_blank" rel="noopener noreferrer">' + clean + '</a>' + trailing;
+    });
+  }
+
+  function renderPlainText(raw){
+    return raw.replace(/\r\n/g, "\n").split("\n").map(function(line){
+      const t = line.trim();
+      if (t === "") return '<div class="blank"></div>';
+      if (/^[━─=-]{5,}$/.test(t)) return '<div class="divider"></div>';
+      if (SECTIONS.some(function(e){ return t.startsWith(e); }))
+        return '<p class="section-head">' + escapeHtml(line) + '</p>';
+      if (t.startsWith("▶"))
+        return '<p class="item-top">' + linkifyHtml(escapeHtml(line)) + '</p>';
+      const lead = line.length - line.trimStart().length;
+      if (lead >= 2 && /^- ?/.test(t))
+        return '<p class="item-sub">' + linkifyHtml(escapeHtml(t)) + '</p>';
+      return '<p>' + linkifyHtml(escapeHtml(line)) + '</p>';
+    }).join("");
+  }
+
+  // 본문은 이미 이 파일 안에 포함되어 있으므로 외부 통신이 전혀 없다.
+  const raw = document.getElementById("raw").textContent;
+  document.getElementById("content").innerHTML = renderPlainText(raw);
+})();
+</script>
+</body>
+</html>
