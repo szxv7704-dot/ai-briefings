@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>업무동향 브리핑 · 유초등특수교육과</title>
+<style>
+  :root{
+    /* 노트(종이) 테마 — 저시력 사용자도 편하게 읽을 수 있도록 고대비 우선 */
+    --bg:#f6f2e7; --bg-raised:#fffdf7; --fg:#14100c; --fg-dim:#4a453e;
+    --rule:#d9d0ba; --accent:#35507a;
+    --font:'Malgun Gothic','맑은 고딕',-apple-system,'Apple SD Gothic Neo',sans-serif;
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body{ margin:0; font-family:var(--font); background:var(--bg); color:var(--fg); min-height:100vh; word-break:keep-all; overflow-wrap:anywhere; }
+  button{ font:inherit; color:inherit; cursor:pointer; }
+  a{ color:var(--accent); text-underline-offset:2px; word-break:break-all; }
+  a:visited{ color:#6a4f8a; }
+  :focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
+  .page{ max-width:760px; margin:0 auto; padding:36px 22px 64px; }
+  h1{ font-size:30px; line-height:1.25; margin:0 0 6px; letter-spacing:-.02em; }
+  .meta{ font-size:15px; color:var(--fg-dim); margin:0 0 20px; }
+
+  .teams{ position:sticky; top:0; z-index:5; background:var(--bg); padding:10px 0; margin-bottom:14px;
+          display:grid; grid-template-columns:repeat(4,1fr); gap:6px; border-bottom:1px solid var(--rule); }
+  .teams button{ display:flex; justify-content:center; align-items:baseline; gap:6px; min-height:44px; padding:10px 4px;
+          background:var(--bg-raised); border:1px solid var(--rule); border-radius:3px; font-size:14.5px; font-weight:600; letter-spacing:-.03em; }
+  .teams button:hover{ border-color:var(--accent); }
+  .teams button .n{ font-weight:400; color:var(--fg-dim); font-variant-numeric:tabular-nums; }
+  .teams button.zero{ color:var(--fg-dim); font-weight:400; }
+  .teams button[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .teams button[aria-pressed="true"] .n{ color:#fff; }
+
+  .group{ background:var(--bg-raised); border:1px solid var(--rule); border-radius:3px; padding:20px 22px 8px; margin-bottom:16px; }
+  .group h2{ font-size:15pt; margin:0 0 4px; letter-spacing:-.02em; }
+  .group h2 .n{ font-weight:400; font-size:12pt; color:var(--fg-dim); margin-left:4px; }
+  .group .hint{ margin:0 0 4px; font-size:10.5pt; color:var(--fg-dim); }
+  .item{ padding:16px 0 18px; border-top:1px solid var(--rule); }
+  .group h2 + .item{ border-top:0; padding-top:10px; }
+  .item .tag{ margin:0 0 4px; font-size:10.5pt; color:var(--accent); font-weight:600; }
+  .item .tag span{ color:var(--fg-dim); font-weight:400; }
+  .item h3{ font-size:13pt; line-height:1.55; margin:0 0 8px; }
+  .item dl{ display:grid; grid-template-columns:4.6em 1fr; gap:5px 10px; margin:0; font-size:11.5pt; line-height:1.75; }
+  .item dt{ color:var(--fg-dim); }
+  .item dd{ margin:0; min-width:0; }
+  .empty{ background:var(--bg-raised); border:1px solid var(--rule); border-radius:3px; padding:22px; margin:0 0 16px; font-size:12pt; line-height:1.7; }
+  .note{ font-size:12pt; line-height:1.7; margin:0 0 14px; }
+  .foot{ font-size:10.5pt; line-height:1.7; color:var(--fg-dim); margin:20px 0 0; }
+
+  @media (max-width:520px){
+    .page{ padding:26px 14px 48px; }
+    h1{ font-size:24px; }
+    .teams{ gap:5px; }
+    .teams button{ flex-direction:column; align-items:center; gap:0; font-size:13px; line-height:1.35; padding:6px 1px; letter-spacing:-.05em; }
+    .group{ padding:16px 14px 4px; }
+    .item dl{ grid-template-columns:1fr; gap:0; }
+    .item dt{ font-size:10.5pt; margin-top:6px; }
+  }
+  @media print{
+    body{ background:#fff; }
+    .teams, .bar, .cal, .share{ display:none !important; }
+    .page{ max-width:none; padding:0; }
+    .group{ border:0; padding:0; }
+    .item{ break-inside:avoid; }
+  }
+  .teams[hidden]{ display:none; }
+  .bar{ display:flex; gap:6px; margin:0 0 12px; }
+  .bar button, .share button{ min-height:44px; padding:8px 14px; background:var(--bg-raised); border:1px solid var(--rule); border-radius:3px; font-size:14.5px; }
+  .bar button:hover:not(:disabled), .share button:hover{ border-color:var(--accent); }
+  .bar button:disabled{ opacity:.45; cursor:default; }
+  #dayBtn{ flex:1; font-weight:700; font-size:16px; font-variant-numeric:tabular-nums; }
+  .cal{ background:var(--bg-raised); border:1px solid var(--rule); border-radius:3px; padding:12px; margin:0 0 12px; }
+  .cal .top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-weight:700; }
+  .cal .top button{ min-width:44px; min-height:40px; background:none; border:1px solid var(--rule); border-radius:3px; }
+  .cal .grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:3px; text-align:center; font-size:14px; }
+  .cal .grid span{ padding:4px 0; color:var(--fg-dim); }
+  .cal .grid button{ min-height:36px; border:1px solid transparent; border-radius:3px; background:none; font-weight:700; font-variant-numeric:tabular-nums; }
+  .cal .grid button:hover:not(:disabled){ border-color:var(--accent); }
+  .cal .grid button:disabled{ font-weight:400; color:#8d8676; cursor:default; }
+  .cal .grid button[aria-current="date"]{ background:var(--accent); color:#fff; }
+  .share{ margin:0 0 14px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>유초등특수교육과 업무동향</h1>
+  <p class="meta">매일 아침 새 동향이 올라옵니다.</p>
+  <div class="bar">
+    <button type="button" id="prev">이전 날</button>
+    <button type="button" id="dayBtn" aria-expanded="false" aria-controls="cal">불러오는 중</button>
+    <button type="button" id="next">다음 날</button>
+  </div>
+  <div class="cal" id="cal" hidden></div>
+  <nav class="teams" id="teams" aria-label="팀별 보기" hidden></nav>
+  <div class="share" id="share" hidden><button type="button" id="copy"></button></div>
+  <main id="content" aria-live="polite"><p class="empty">동향을 불러오고 있습니다.</p></main>
+</div>
+<script>
+(function(){
+  var TEAMS = [
+    { id: "janghak", name: "초등장학팀", short: "초등장학", re: /초등\s?장학/ },
+    { id: "chodeung", name: "초등교육과정팀", short: "초등교육과정", re: /초등\s?교육과정팀/ },
+    { id: "yua", name: "유아교육과정팀", short: "유아교육과정", re: /유아\s?교육과정/ },
+    { id: "yubo", name: "유보통합팀", short: "유보통합", re: /유보통합팀/ },
+    { id: "teuksu", name: "특수교육팀", short: "특수교육", re: /특수교육팀/ },
+    { id: "haksa", name: "학사지원팀", short: "학사지원", re: /학사\s?지원팀/ }
+  ];
+  var COMMON = { id: "common", name: "과 공통", short: "과 공통" };
+  var TYPES = [
+    { mark: "📰", name: "주요 동향" }, { mark: "🏫", name: "타시도 정책" },
+    { mark: "⚖", name: "법령·조례" }, { mark: "📣", name: "전북 지역 보도" },
+    { mark: "📌", name: "오늘의 참고" }
+  ];
+
+  // '관련업무' 줄이 없는 항목의 팀을 추정하는 핵심어. 숫자는 비중(3: 그 팀 고유 업무, 1: 약한 단서)
+  var WORDS = {
+    janghak: [[3, "기초학력|학력신장|학습지원대상|난독|경계선\\s?지능|두드림학교|한글책임|한글교육|교육결손|교과보충|협력교사|협력강사|협력수업|1수업 2교사|학습지원 튜터|문해력|수리력|난산|학력지원|연구학교|컨설팅 장학|학교평가|연구대회|어휘력"], [1, "학습부진|진단검사|학습코칭|학력 격차|학력격차|맞춤형 학습|선도학교"]],
+    chodeung: [[3, "학교자율시간|서·논술형|서논술형|논술형|수행평가|학생평가|학업성취도|학업성적|학교생활기록부|학생부|수업혁신|개념기반|질문하는 학교|수업나눔|수석교사|선행학습|진로연계|꿈길|독도|역사교육|한자교육|계기교육|교과서|교과용 도서|학칙|재량휴업|수업시수|국제 바칼로레아|IB|경제교육|금융교육|현장체험학습|교육실습"], [2, "초등 교육과정|교육과정 편성|국가교육과정|학사일정|수업 공개|하교|AI 교육|인공지능 교육|정보 수업|디지털교과서|진로교육|진로체험|초등 저학년"], [1, "초등|수업|교육과정|평가|인공지능|AI|진로|독서"]],
+    yua: [[3, "누리과정|유아교육 정책|유아교육위원회|유아교육진흥원|이음교육|유·초|공동교육과정|한울타리|유아 모집|처음학교로|놀이중심|놀이 중심|숲생태|유아 독서|유치원 방과후|특성화프로그램|유치원 평가|유치원 교사|유치원 교원|공립유치원|단설유치원|병설유치원|유아체험|온동네 돌봄"], [2, "유치원|유아교육|돌봄교실|조기 사교육|영어유치원|유아 사교육|유아"], [1, "방과후|돌봄|놀이|학부모"]],
+    yubo: [[3, "유보통합|유보 통합|영유아학교|거점형|연계형|통합교원|보육교사|보육교직원|어린이집|보육사업|영유아보육법|유보·초|급·간식비|마음세움|발달지원|발달 지원|영유아교육보육|틈새돌봄|야간연장|시간제 보육|보육진흥원"], [2, "보육|영유아|0~5세|0~2세|영아"], [1, "돌봄|지자체"]],
+    teuksu: [[4, "특수교육|특수학교|특수학급|특수교사|통합학급|통합교육|장애학생|장애유아|장애영유아|발달장애|행동중재|장애인|장애아"], [3, "늘봄|전공과|병원학교|건강장애|순회교육|치료지원|보조공학|중도중복|의료적 지원|자폐|점자|수어|느린학습"], [1, "장애|방과후"]],
+    haksa: [[3, "유아학비|보육료|무상교육비|사립유치원|K-에듀파인|학급운영비|기본급보조|대체강사|미취학|미인정 결석|장기결석|취학통지|예비소집|취학|학적|전학|재취학|조기진급|조기입학|의무교육단계|유치원비|원비|학교 밖|대안교육기관|무단결석|교부금"], [1, "결석|유예|재정|무상교육"]]
+  };
+  Object.keys(WORDS).forEach(function(k){
+    WORDS[k] = WORDS[k].map(function(p){ return [p[0], new RegExp(p[1], "g")]; });
+  });
+
+  function scoreText(text, factor, score){
+    TEAMS.forEach(function(t){
+      if (t.re.test(text)) score[t.id] += 8 * factor;
+      WORDS[t.id].forEach(function(p){
+        var seen = {}, hit = text.match(p[1]) || [];
+        hit.forEach(function(w){ if (!seen[w]) { seen[w] = 1; score[t.id] += p[0] * factor; } });
+      });
+    });
+  }
+
+  // 팀 결정: ① 관련업무 줄에 적힌 팀(맨 앞이 주관) ② 없으면 핵심어 점수로 추정 ③ 단서가 없으면 과 공통
+  function assignTeams(item){
+    var label = item.rows.filter(function(r){ return /^(관련\s?업무|관련\s?팀|담당\s?팀|소관\s?팀)$/.test(r.key); })
+                         .map(function(r){ return r.text; }).join(" ");
+    if (label) {
+      var found = TEAMS.map(function(t){ var m = label.match(t.re); return { id: t.id, at: m ? m.index : -1 }; })
+        .filter(function(x){ return x.at >= 0; }).sort(function(a, b){ return a.at - b.at; })
+        .map(function(x){ return x.id; });
+      // 특정 팀과 함께 '전 팀'이 적혀 있으면 모든 팀 화면에 함께 보인다
+      var all = found.length > 0 && /전 팀|6개 팀|과 전체|과 전반/.test(label);
+      if (all) TEAMS.forEach(function(t){ if (found.indexOf(t.id) < 0) found.push(t.id); });
+      return { main: found[0] || COMMON.id, others: found.slice(1), all: all, guessed: false };
+    }
+    var score = {};
+    TEAMS.forEach(function(t){ score[t.id] = 0; });
+    scoreText(item.title, 3, score);
+    item.rows.forEach(function(r){
+      if (r.key === "링크") return;
+      scoreText(r.text, /영향|적용점|시사점|대응/.test(r.key) ? 1.5 : 1, score);
+    });
+    var order = TEAMS.map(function(t){ return t.id; }).sort(function(a, b){ return score[b] - score[a]; });
+    var top = score[order[0]];
+    if (top < 3) return { main: COMMON.id, others: [], guessed: true };
+    return { main: order[0], guessed: true,
+      others: order.slice(1).filter(function(id){ return score[id] >= 6 && score[id] >= top * 0.5; }).slice(0, 2) };
+  }
+
+  function parseBriefing(raw){
+    var out = { items: [], notes: [] }, type = null, item = null;
+    raw.replace(/\r\n?/g, "\n").split("\n").forEach(function(line){
+      var t = line.trim();
+      if (!t) return;
+      if (/^[━─=-]{5,}$/.test(t)) { item = null; return; }
+      var head = t.replace(/^\d+\.\s*/, "");
+      var hit = TYPES.filter(function(x){ return head.indexOf(x.mark) === 0; })[0];
+      if (hit) { type = hit; item = null; return; }
+      if (t.charAt(0) === "▶") {
+        item = { title: t.replace(/^▶\s*/, ""), type: type ? type.name : "동향", rows: [] };
+        out.items.push(item);
+        return;
+      }
+      if (!item) {
+        if (!/업무동향|^기준일|^\d{4}\.\s*\d+\.\s*\d+\.?\s*\(.\)$/.test(t)) out.notes.push(t);
+        return;
+      }
+      var m = t.match(/^[-•]\s*([^:：]{1,8}?)\s*[:：]\s*(.+)$/);
+      if (m && !/^https?$/.test(m[1])) item.rows.push({ key: m[1], text: m[2] });
+      else item.rows.push({ key: "", text: t.replace(/^[-•]\s*/, "") });
+    });
+    out.items.forEach(function(it){ it.team = assignTeams(it); });
+    return out;
+  }
+
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function putText(parent, text){
+    text.split(/(https?:\/\/[^\s<]+)/).forEach(function(part, i){
+      if (i % 2 === 0) { if (part) parent.appendChild(document.createTextNode(part)); return; }
+      var tail = (part.match(/[),.:;!?]+$/) || [""])[0];
+      var url = tail ? part.slice(0, -tail.length) : part;
+      var a = el("a", "", url);
+      a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      parent.appendChild(a);
+      if (tail) parent.appendChild(document.createTextNode(tail));
+    });
+  }
+  function teamOf(id){ return TEAMS.filter(function(t){ return t.id === id; })[0] || COMMON; }
+  function isMain(it, id){ return it.team.main === id; }
+  function isRelated(it, id){ return it.team.others.indexOf(id) >= 0; }
+
+  function itemNode(it, viewing){
+    var box = el("article", "item");
+    var tag = el("p", "tag", it.type);
+    var names = [it.team.main].concat(it.team.others)
+      .filter(function(id){ return id !== viewing && !(id === COMMON.id); })
+      .map(function(id){ return teamOf(id).name; });
+    if (it.team.all) names = ["전 팀"];
+    if (names.length) tag.appendChild(el("span", "", " · 관련 " + names.join(", ")));
+    if (it.team.guessed) tag.appendChild(el("span", "", " · 자동 분류"));
+    box.appendChild(tag);
+    box.appendChild(el("h3", "", it.title));
+    var dl = el("dl"), prev = null;
+    it.rows.forEach(function(r){
+      dl.appendChild(el("dt", "", r.key && r.key !== prev ? r.key : ""));
+      var dd = el("dd"); putText(dd, r.text); dl.appendChild(dd);
+      prev = r.key;
+    });
+    box.appendChild(dl);
+    return box;
+  }
+  function groupNode(title, items, viewing, hint){
+    var g = el("section", "group"), h = el("h2", "", title);
+    h.appendChild(el("span", "n", items.length + "건"));
+    g.appendChild(h);
+    if (hint) g.appendChild(el("p", "hint", hint));
+    items.forEach(function(it){ g.appendChild(itemNode(it, viewing)); });
+    return g;
+  }
+
+  // team: "all" 또는 팀 id
+  function renderBriefing(data, team, nav, content, onPick){
+    var items = data.items;
+    nav.textContent = "";
+    [{ id: "all", short: "전체" }].concat(TEAMS, [COMMON]).forEach(function(t){
+      var n = t.id === "all" ? items.length
+        : items.filter(function(it){ return isMain(it, t.id) || isRelated(it, t.id); }).length;
+      var b = el("button", n ? "" : "zero", t.short);
+      b.type = "button";
+      b.setAttribute("aria-pressed", t.id === team ? "true" : "false");
+      b.appendChild(el("span", "n", String(n)));
+      b.addEventListener("click", function(){ onPick(t.id); });
+      nav.appendChild(b);
+    });
+
+    content.textContent = "";
+    data.notes.forEach(function(t){ content.appendChild(el("p", "note", t)); });
+    if (team === "all") {
+      TEAMS.concat([COMMON]).forEach(function(t){
+        var mine = items.filter(function(it){ return isMain(it, t.id); });
+        if (mine.length) content.appendChild(groupNode(t.name, mine, t.id));
+      });
+      if (!items.length && !data.notes.length) content.appendChild(el("p", "empty", "실린 동향이 없습니다."));
+    } else {
+      var t = teamOf(team);
+      var main = items.filter(function(it){ return isMain(it, team); });
+      var rel = items.filter(function(it){ return isRelated(it, team); });
+      var com = team === COMMON.id ? [] : items.filter(function(it){ return isMain(it, COMMON.id); });
+      if (main.length) content.appendChild(groupNode(t.name, main, team));
+      else content.appendChild(el("p", "empty", "이날 " + t.name + " 소관으로 분류된 동향은 없습니다." +
+        (rel.length || com.length ? " 아래에서 함께 볼 동향을 확인하세요." : "")));
+      if (rel.length) content.appendChild(groupNode("함께 볼 동향", rel, team, "다른 팀 소관이지만 " + t.name + " 업무와도 관련된 동향입니다."));
+      if (com.length) content.appendChild(groupNode("과 공통", com, team));
+    }
+    if (items.some(function(it){ return it.team.guessed; }))
+      content.appendChild(el("p", "foot", "‘자동 분류’ 표시는 본문 핵심어로 소관 팀을 추정한 항목입니다. 실제 소관과 다를 수 있습니다."));
+  }
+  function readHash(){
+    var o = {};
+    location.hash.slice(1).split("&").forEach(function(p){ var kv = p.split("="); if (kv[1]) o[kv[0]] = decodeURIComponent(kv[1]); });
+    if (!TEAMS.concat([COMMON]).some(function(t){ return t.id === o.team; })) o.team = "all";
+    return o;
+  }
+  var REPO = "szxv7704-dot/ai-briefings", BRANCH = "work-trend-log", FIRST_DAY = "2026-07-30";
+  var RAW = "https://raw.githubusercontent.com/" + REPO + "/" + BRANCH + "/briefings/";
+  var LIST = "https://api.github.com/repos/" + REPO + "/git/trees/" + BRANCH + ":briefings";
+  var CACHE_KEY = "work-trend-days", CACHE_MS = 15 * 60 * 1000;
+  var $ = function(id){ return document.getElementById(id); };
+  var days = [], day = null, team = "all", month = null, cache = {}, ticket = 0;
+
+  function kstToday(){ return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
+  function shift(d, n){ return new Date(Date.parse(d + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10); }
+  function dow(d){ return "일월화수목금토".charAt(new Date(d + "T00:00:00Z").getUTCDay()); }
+  function label(d){ return d.replace(/-/g, ".") + " (" + dow(d) + ")"; }
+
+  // 날짜 목록. GitHub 조회 한도(같은 인터넷 주소에서 시간당 60회)를 아끼려고 15분간 저장해 쓴다.
+  // 한도에 걸려 목록을 못 받아도 첫날부터 오늘까지를 모두 열어 두어 본문은 계속 볼 수 있다.
+  function loadDays(){
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(CACHE_KEY)); } catch (e) {}
+    if (saved && Date.now() - saved.at < CACHE_MS) return Promise.resolve(saved.days);
+    return fetch(LIST).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(j){
+        var list = j.tree.map(function(f){ return (f.path.normalize("NFC").match(/^업무동향_(\d{4}-\d\d-\d\d)\.txt$/) || [])[1]; })
+                         .filter(Boolean).sort();
+        if (!list.length) throw new Error("empty");
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), days: list })); } catch (e) {}
+        return list;
+      }).catch(function(){
+        var list = [];
+        for (var d = FIRST_DAY; d <= kstToday(); d = shift(d, 1)) list.push(d);
+        list.unsure = true;
+        return list;
+      });
+  }
+  function loadBriefing(d){
+    if (cache[d]) return Promise.resolve(cache[d]);
+    return fetch(RAW + encodeURIComponent("업무동향_" + d + ".txt")).then(function(r){
+      if (!r.ok) { var e = new Error(r.status); e.missing = r.status === 404; throw e; }
+      return r.text();
+    }).then(function(t){ return cache[d] = parseBriefing(t); });
+  }
+
+  function saveHash(){
+    var p = [];
+    if (day !== days[days.length - 1]) p.push("date=" + day);
+    if (team !== "all") p.push("team=" + team);
+    try { history.replaceState(null, "", "#" + p.join("&")); } catch (e) {}
+  }
+  function draw(data){
+    $("teams").hidden = false;
+    renderBriefing(data, team, $("teams"), $("content"), function(id){ team = id; saveHash(); draw(data); window.scrollTo(0, 0); });
+    var p = el("p", "foot"), a = el("a", "", "GitHub에서 원문 보기");
+    a.href = "https://github.com/" + REPO + "/blob/" + BRANCH + "/briefings/" + encodeURIComponent("업무동향_" + day + ".txt");
+    a.target = "_blank"; a.rel = "noopener noreferrer";
+    p.appendChild(a); $("content").appendChild(p);
+    $("share").hidden = team === "all";
+    $("copy").textContent = teamOf(team).name + " 화면 링크 복사";
+  }
+  function message(text){
+    $("teams").hidden = true; $("share").hidden = true;
+    $("content").textContent = "";
+    $("content").appendChild(el("p", "empty", text));
+  }
+  function show(d, tries){
+    var mine = ++ticket;
+    day = d; month = d.slice(0, 7);
+    $("dayBtn").textContent = label(d);
+    var i = days.indexOf(d);
+    $("prev").disabled = i <= 0; $("next").disabled = i < 0 || i >= days.length - 1;
+    drawCal();
+    loadBriefing(d).then(function(data){
+      if (mine === ticket) { saveHash(); draw(data); }
+    }).catch(function(e){
+      if (mine !== ticket) return;
+      // 목록을 추정으로 만든 경우, 아직 올라오지 않은 최신 날짜는 하루씩 되짚는다
+      if (e.missing && days.unsure && tries > 0) { days.pop(); show(days[days.length - 1], tries - 1); return; }
+      message(e.missing ? label(d) + " 동향은 없습니다. 다른 날짜를 골라 주세요."
+                        : "동향을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로고침해 주세요. 내부망에서는 매일 만들어지는 HTML 파일로 볼 수 있습니다.");
+    });
+  }
+
+  function drawCal(){
+    var box = $("cal"); box.textContent = "";
+    var y = +month.slice(0, 4), m = +month.slice(5);
+    var top = el("div", "top"), back = el("button", "", "‹"), fwd = el("button", "", "›");
+    back.type = fwd.type = "button";
+    back.setAttribute("aria-label", "이전 달"); fwd.setAttribute("aria-label", "다음 달");
+    function move(n){ month = new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7); drawCal(); }
+    back.onclick = function(){ move(-1); }; fwd.onclick = function(){ move(1); };
+    back.disabled = month <= days[0].slice(0, 7); fwd.disabled = month >= days[days.length - 1].slice(0, 7);
+    top.appendChild(back); top.appendChild(el("div", "", y + "년 " + m + "월")); top.appendChild(fwd);
+    var grid = el("div", "grid");
+    "일월화수목금토".split("").forEach(function(w){ grid.appendChild(el("span", "", w)); });
+    var pad = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(), last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    for (var i = 0; i < pad; i++) grid.appendChild(el("span"));
+    for (var n = 1; n <= last; n++) (function(n){
+      var d = month + "-" + (n < 10 ? "0" : "") + n, b = el("button", "", String(n));
+      b.type = "button"; b.disabled = days.indexOf(d) < 0;
+      if (d === day) b.setAttribute("aria-current", "date");
+      b.onclick = function(){ if (narrow()) toggleCal(false); show(d, 0); };
+      grid.appendChild(b);
+    })(n);
+    box.appendChild(top); box.appendChild(grid);
+  }
+  function narrow(){ return window.innerWidth <= 520; }
+  function toggleCal(open){ $("cal").hidden = !open; $("dayBtn").setAttribute("aria-expanded", String(open)); }
+
+  $("dayBtn").onclick = function(){ if (day) toggleCal($("cal").hidden); };
+  $("prev").onclick = function(){ show(days[days.indexOf(day) - 1], 0); };
+  $("next").onclick = function(){ show(days[days.indexOf(day) + 1], 0); };
+  // 날짜 없이 팀만 담은 링크라서, 받은 사람은 열 때마다 최신 동향을 본다
+  $("copy").onclick = function(){
+    var url = location.href.split("#")[0] + "#team=" + team, btn = this;
+    function done(){ btn.textContent = "복사했습니다"; setTimeout(function(){ btn.textContent = teamOf(team).name + " 화면 링크 복사"; }, 1800); }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function(){ prompt("아래 주소를 복사하세요.", url); });
+    else prompt("아래 주소를 복사하세요.", url);
+  };
+  function fromHash(){
+    var h = readHash(); team = h.team;
+    if (/^\d{4}-\d\d-\d\d$/.test(h.date || "")) show(h.date, 0);
+    else show(days[days.length - 1], 7);
+  }
+  window.addEventListener("hashchange", fromHash);
+  $("prev").disabled = $("next").disabled = true;
+  loadDays().then(function(list){ days = list; fromHash(); if (!narrow()) toggleCal(true); });
+})();
+</script>
+</body>
+</html>
