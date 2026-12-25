@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>업무동향 브리핑 · 2026-12-26</title>
+<style>
+  :root{
+    /* 노트(종이) 테마 — 저시력 사용자도 편하게 읽을 수 있도록 고대비 우선 */
+    --bg:#f6f2e7; --bg-raised:#fffdf7; --fg:#14100c; --fg-dim:#4a453e;
+    --rule:#d9d0ba; --accent:#35507a;
+    --font:'Malgun Gothic','맑은 고딕',-apple-system,'Apple SD Gothic Neo',sans-serif;
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body{ margin:0; font-family:var(--font); background:var(--bg); color:var(--fg); min-height:100vh; word-break:keep-all; overflow-wrap:anywhere; }
+  button{ font:inherit; color:inherit; cursor:pointer; }
+  a{ color:var(--accent); text-underline-offset:2px; word-break:break-all; }
+  a:visited{ color:#6a4f8a; }
+  :focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
+  .page{ max-width:760px; margin:0 auto; padding:36px 22px 64px; }
+  h1{ font-size:30px; line-height:1.25; margin:0 0 6px; letter-spacing:-.02em; }
+  .meta{ font-size:15px; color:var(--fg-dim); margin:0 0 20px; }
+
+  .teams{ position:sticky; top:0; z-index:5; background:var(--bg); padding:10px 0; margin-bottom:14px;
+          display:grid; grid-template-columns:repeat(4,1fr); gap:6px; border-bottom:1px solid var(--rule); }
+  .teams button{ display:flex; justify-content:center; align-items:baseline; gap:6px; min-height:44px; padding:10px 4px;
+          background:var(--bg-raised); border:1px solid var(--rule); border-radius:3px; font-size:14.5px; font-weight:600; letter-spacing:-.03em; }
+  .teams button:hover{ border-color:var(--accent); }
+  .teams button .n{ font-weight:400; color:var(--fg-dim); font-variant-numeric:tabular-nums; }
+  .teams button.zero{ color:var(--fg-dim); font-weight:400; }
+  .teams button[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .teams button[aria-pressed="true"] .n{ color:#fff; }
+
+  .group{ background:var(--bg-raised); border:1px solid var(--rule); border-radius:3px; padding:20px 22px 8px; margin-bottom:16px; }
+  .group h2{ font-size:15pt; margin:0 0 4px; letter-spacing:-.02em; }
+  .group h2 .n{ font-weight:400; font-size:12pt; color:var(--fg-dim); margin-left:4px; }
+  .group .hint{ margin:0 0 4px; font-size:10.5pt; color:var(--fg-dim); }
+  .item{ padding:16px 0 18px; border-top:1px solid var(--rule); }
+  .group h2 + .item{ border-top:0; padding-top:10px; }
+  .item .tag{ margin:0 0 4px; font-size:10.5pt; color:var(--accent); font-weight:600; }
+  .item .tag span{ color:var(--fg-dim); font-weight:400; }
+  .item h3{ font-size:13pt; line-height:1.55; margin:0 0 8px; }
+  .item dl{ display:grid; grid-template-columns:4.6em 1fr; gap:5px 10px; margin:0; font-size:11.5pt; line-height:1.75; }
+  .item dt{ color:var(--fg-dim); }
+  .item dd{ margin:0; min-width:0; }
+  .empty{ background:var(--bg-raised); border:1px solid var(--rule); border-radius:3px; padding:22px; margin:0 0 16px; font-size:12pt; line-height:1.7; }
+  .note{ font-size:12pt; line-height:1.7; margin:0 0 14px; }
+  .foot{ font-size:10.5pt; line-height:1.7; color:var(--fg-dim); margin:20px 0 0; }
+
+  @media (max-width:520px){
+    .page{ padding:26px 14px 48px; }
+    h1{ font-size:24px; }
+    .teams{ gap:5px; }
+    .teams button{ flex-direction:column; align-items:center; gap:0; font-size:13px; line-height:1.35; padding:6px 1px; letter-spacing:-.05em; }
+    .group{ padding:16px 14px 4px; }
+    .item dl{ grid-template-columns:1fr; gap:0; }
+    .item dt{ font-size:10.5pt; margin-top:6px; }
+  }
+  @media print{
+    body{ background:#fff; }
+    .teams, .bar, .cal, .share{ display:none !important; }
+    .page{ max-width:none; padding:0; }
+    .group{ border:0; padding:0; }
+    .item{ break-inside:avoid; }
+  }
+  #raw{ white-space:pre-wrap; font:inherit; font-size:12pt; line-height:1.8; margin:0; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>유초등특수교육과 업무동향</h1>
+  <p class="meta">2026.12.26 (토)</p>
+  <nav class="teams" id="teams" aria-label="팀별 보기" hidden></nav>
+  <main id="content"></main>
+<pre id="raw">유초등특수교육과 일일 업무동향 (2026. 12. 26.)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. 📰 주요 동향
+
+▶ 한국교육과정평가원(KICE), 서·논술형 평가 채점관 사전 워크숍 개최(12. 22.)
+  - 내용 : 12월 22일 충북 진천 본원에서 채점관 180여 명과 교과별 책임채점관, 교육부·시도교육청 관계자 등 250여 명이 참석한 가운데 채점관 연수 절차·채점 지침·온라인 채점 시스템 활용 방법을 안내했다. 국어·사회·수학·영어·과학·역사 6개 교과 서술형 문항 모의채점을 실시했으며, 산출된 채점 데이터는 인공지능(AI) 자동채점 시스템 개발 자료로 활용된다. 본채점은 다수 채점관이 한 답안을 채점하고 불일치는 책임채점관이 조정하는 방식으로 운영된다.
+  - 관련업무 : 초등교육과정팀(학생평가 - 서·논술형 평가, 컴퓨터기반 평가(CBT))
+  - 시사점 : 서·논술형 채점 표준화와 온라인 채점 절차가 국가 단위로 구체화되는 만큼, 도내 초등 서·논술형 평가 연수와 채점 기준 안내를 동일 체계에 맞춰 설계할 필요가 있다.
+  - 링크 : https://www.hangyo.com/news/article.html?no=110553
+
+▶ (후속) 「공무원보수규정」 개정안, 통합학급 근무 특수교사도 호봉 가산 인정(12. 24. 보도)
+  - 내용 : 인사혁신처가 12월 22일 입법예고한 개정안은 특수학교·특수학급·특수교육지원센터 근무에만 인정되던 호봉 가산(10호봉 기산)을 일반학교 통합학급 근무 특수교사에게도 같은 기준으로 적용한다. 초등교사노동조합은 통합학급 담임을 맡는 일반교사 대상 담임수당 월 12만 원 신설을 함께 요구했으며, 근거로 4월 초등교사 5,575명 설문에서 통합학급 담임 경험자의 66.9%가 학교적응기에 하루 5시간 이상 장애학생을 지도했다고 응답한 점을 들었다.
+  - 관련업무 : 특수교육팀(통합교육 - 통합학급, 통합교육지원단)
+  - 시사점 : 가산 대상 확대에 따라 도내 통합학급 배치 특수교사의 경력·보수 자료 정비가 필요하고, 통합학급 담임 처우 요구는 2027년 통합교육 지원 과제로 이어질 수 있다.
+  - 링크 : https://www.edpl.co.kr/news/articleView.html?idxno=22404
+
+▶ 국가데이터처, 「한국의 사회동향 2026」 발간(12. 24.) — 합계출산율 2년 연속 상승해 0.799
+  - 내용 : 합계출산율은 2023년 0.721, 2024년 0.748, 2025년 0.799로 2년 연속 올랐고 2026년 2분기까지 증가세가 이어졌다. 2025년 상승분 0.051 가운데 30~34세가 0.013, 35~39세가 0.029를 기여했으며, 혼인 건수도 2023년 19만 4천 건에서 2025년 24만 건으로 3년 연속 늘었다. 다만 결혼 5년 이내 무자녀 부부 비중은 2016년 33.9%에서 2024년 45.0%로 높아졌다.
+  - 관련업무 : 유아교육과정팀(전북유아교육계획, 유아 모집·선발), 유보통합팀(유보통합 중장기 계획), 학사지원팀(3~5세 누리과정비 지원 규모)
+  - 시사점 : 출생아 반등은 2~3년 뒤 유치원 취원 수요로 나타나므로, 소규모 유치원 공동교육과정·학급 조정 기조를 지역별 출생 추이와 분리해 재점검할 필요가 있다.
+  - 링크 : https://www.ibabynews.com/news/articleView.html?idxno=158941
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+2. 🏫 타시도 정책 참고
+
+▶ 대전광역시교육청 · 교육활동보호 수업동행단
+  - 내용 : 수업을 반복적으로 방해하는 학생을 교실 안에서 밀착 지원하고 분리 학습공간 이동을 돕는 인력 10명 내외를 2027년 3월부터 배치해 연 150학급을 지원한다. 1월 공개모집 후 선발·소양연수를 거치며 학급당 1~4주 지원(연장 가능), 학교는 교육활동보호 상담 1395로 신청한다. 동행단원은 학생 분리를 스스로 결정하거나 직접 생활지도를 할 수 없고, 주 15시간 미만 자원봉사 형태로 활동한다.
+  - 적용점 : 전북은 저학년·통합학급의 수업방해 상황을 담임 개인이 감당하는 구조여서, 기간을 한정해 학급 단위로 인력을 투입하는 모델은 1수업 2교사제 협력수업이나 통합교육지원단 솔루션팀과 별개 경로로 설계할 수 있다. 신청 창구를 1395로 단일화하고 권한 범위를 명문화한 점도 참고할 만하다.
+  - 링크 : https://www.hangyo.com/news/article.html?no=110548
+
+▶ 경기도교육청 · 영유아 체험정보 누리집 '해봄길'
+  - 내용 : 12월 24일 '경기교육모아'에 개설했으며, 놀이·신체활동, 자연·생태, 과학·기술, 독서, 문화·예술, 농업·동물, 관광·여가, 안전·생활 8개 영역으로 체험처를 분류하고 '우리동네 해봄길'에서 시군별로 찾아볼 수 있다. 31개 시군 240곳을 담은 안내서와 대표 체험처 62곳 탐방지도를 유치원·어린이집, 교육지원청, 육아종합지원센터에 배포하며, 각 항목에 프로그램·이용 대상·운영 시간·예약 방법과 식당·수유실 정보, 누리집 QR을 함께 실었다.
+  - 적용점 : 전북은 숲생태놀이 체험장 중심이어서 영역별 체험처를 한 곳에 모아 안내하는 체계가 없다. 유치원과 어린이집이 같은 정보를 쓰도록 설계한 점은 전북형 영유아학교·거점 돌봄기관(다봄) 운영 기관에 그대로 적용할 수 있다.
+  - 링크 : https://www.ibabynews.com/news/articleView.html?idxno=158969
+
+▶ 인천광역시교육청 · 난독증·경계선지능 전문협약기관 운영 체계
+  - 내용 : 12월 17일 경인교육대학교에서 전문협약기관 31곳의 치료사·실무책임자 70여 명을 대상으로 워크숍을 열었다(12. 21. 보도). 난독증·경계선지능이 의심되는 학생은 심층진단검사를 받고 결과에 따라 전문협약기관과 연계돼 학생별 30회기 맞춤 지원을 받으며, 교육청은 치료사 역량강화 연수와 현장 컨설팅을 이어간다.
+  - 적용점 : 전북 학력지원센터의 중재교육기관 운영과 비교해, 기관을 일정 기간 단위로 협약 지정하고 지원 회기 수를 표준화한 방식, 교육청이 치료사 공동연수를 직접 운영해 중재 품질을 관리하는 방식을 도입 검토할 수 있다.
+  - 링크 : http://www.sagunin.com/126139
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+3. 📣 전북 지역 보도
+
+▶ [2027년 달라지는 교육정책] 초4도 방과후 이용권 연 50만 원…3~5세 무상교육·보육 확대 · 전북미래교육신문
+  - 논조 : 중립 — 2027년 달라지는 제도를 대상·시기 중심으로 정리한 안내성 기사로, 평가나 비판 없이 사실을 나열한다.
+  - 대응 : 대응 불필요. 다만 방과후 프로그램 이용권의 초4 확대(올해 3학년 이용 가정은 4학년 진급 후에도 지원 유지)와 무상교육·보육의 3세 확대는 학사지원팀 유아학비 지급 대상·초등 방과후 안내와 직결되므로, 2027학년도 학부모 안내문 반영 여부를 확인한다.
+  - 링크 : https://edujb.com/news/articleView.html?idxno=10391
+</pre>
+</div>
+<script>
+// 본문은 이 파일 안에 모두 들어 있어 외부 통신이 없다. 팀별 분류도 이 안에서 처리한다.
+(function(){
+  var TEAMS = [
+    { id: "janghak", name: "초등장학팀", short: "초등장학", re: /초등\s?장학/ },
+    { id: "chodeung", name: "초등교육과정팀", short: "초등교육과정", re: /초등\s?교육과정팀/ },
+    { id: "yua", name: "유아교육과정팀", short: "유아교육과정", re: /유아\s?교육과정/ },
+    { id: "yubo", name: "유보통합팀", short: "유보통합", re: /유보통합팀/ },
+    { id: "teuksu", name: "특수교육팀", short: "특수교육", re: /특수교육팀/ },
+    { id: "haksa", name: "학사지원팀", short: "학사지원", re: /학사\s?지원팀/ }
+  ];
+  var COMMON = { id: "common", name: "과 공통", short: "과 공통" };
+  var TYPES = [
+    { mark: "📰", name: "주요 동향" }, { mark: "🏫", name: "타시도 정책" },
+    { mark: "⚖", name: "법령·조례" }, { mark: "📣", name: "전북 지역 보도" },
+    { mark: "📌", name: "오늘의 참고" }
+  ];
+
+  // '관련업무' 줄이 없는 항목의 팀을 추정하는 핵심어. 숫자는 비중(3: 그 팀 고유 업무, 1: 약한 단서)
+  var WORDS = {
+    janghak: [[3, "기초학력|학력신장|학습지원대상|난독|경계선\\s?지능|두드림학교|한글책임|한글교육|교육결손|교과보충|협력교사|협력강사|협력수업|1수업 2교사|학습지원 튜터|문해력|수리력|난산|학력지원|연구학교|컨설팅 장학|학교평가|연구대회|어휘력"], [1, "학습부진|진단검사|학습코칭|학력 격차|학력격차|맞춤형 학습|선도학교"]],
+    chodeung: [[3, "학교자율시간|서·논술형|서논술형|논술형|수행평가|학생평가|학업성취도|학업성적|학교생활기록부|학생부|수업혁신|개념기반|질문하는 학교|수업나눔|수석교사|선행학습|진로연계|꿈길|독도|역사교육|한자교육|계기교육|교과서|교과용 도서|학칙|재량휴업|수업시수|국제 바칼로레아|IB|경제교육|금융교육|현장체험학습|교육실습"], [2, "초등 교육과정|교육과정 편성|국가교육과정|학사일정|수업 공개|하교|AI 교육|인공지능 교육|정보 수업|디지털교과서|진로교육|진로체험|초등 저학년"], [1, "초등|수업|교육과정|평가|인공지능|AI|진로|독서"]],
+    yua: [[3, "누리과정|유아교육 정책|유아교육위원회|유아교육진흥원|이음교육|유·초|공동교육과정|한울타리|유아 모집|처음학교로|놀이중심|놀이 중심|숲생태|유아 독서|유치원 방과후|특성화프로그램|유치원 평가|유치원 교사|유치원 교원|공립유치원|단설유치원|병설유치원|유아체험|온동네 돌봄"], [2, "유치원|유아교육|돌봄교실|조기 사교육|영어유치원|유아 사교육|유아"], [1, "방과후|돌봄|놀이|학부모"]],
+    yubo: [[3, "유보통합|유보 통합|영유아학교|거점형|연계형|통합교원|보육교사|보육교직원|어린이집|보육사업|영유아보육법|유보·초|급·간식비|마음세움|발달지원|발달 지원|영유아교육보육|틈새돌봄|야간연장|시간제 보육|보육진흥원"], [2, "보육|영유아|0~5세|0~2세|영아"], [1, "돌봄|지자체"]],
+    teuksu: [[4, "특수교육|특수학교|특수학급|특수교사|통합학급|통합교육|장애학생|장애유아|장애영유아|발달장애|행동중재|장애인|장애아"], [3, "늘봄|전공과|병원학교|건강장애|순회교육|치료지원|보조공학|중도중복|의료적 지원|자폐|점자|수어|느린학습"], [1, "장애|방과후"]],
+    haksa: [[3, "유아학비|보육료|무상교육비|사립유치원|K-에듀파인|학급운영비|기본급보조|대체강사|미취학|미인정 결석|장기결석|취학통지|예비소집|취학|학적|전학|재취학|조기진급|조기입학|의무교육단계|유치원비|원비|학교 밖|대안교육기관|무단결석|교부금"], [1, "결석|유예|재정|무상교육"]]
+  };
+  Object.keys(WORDS).forEach(function(k){
+    WORDS[k] = WORDS[k].map(function(p){ return [p[0], new RegExp(p[1], "g")]; });
+  });
+
+  function scoreText(text, factor, score){
+    TEAMS.forEach(function(t){
+      if (t.re.test(text)) score[t.id] += 8 * factor;
+      WORDS[t.id].forEach(function(p){
+        var seen = {}, hit = text.match(p[1]) || [];
+        hit.forEach(function(w){ if (!seen[w]) { seen[w] = 1; score[t.id] += p[0] * factor; } });
+      });
+    });
+  }
+
+  // 팀 결정: ① 관련업무 줄에 적힌 팀(맨 앞이 주관) ② 없으면 핵심어 점수로 추정 ③ 단서가 없으면 과 공통
+  function assignTeams(item){
+    var label = item.rows.filter(function(r){ return /^(관련\s?업무|관련\s?팀|담당\s?팀|소관\s?팀)$/.test(r.key); })
+                         .map(function(r){ return r.text; }).join(" ");
+    if (label) {
+      var found = TEAMS.map(function(t){ var m = label.match(t.re); return { id: t.id, at: m ? m.index : -1 }; })
+        .filter(function(x){ return x.at >= 0; }).sort(function(a, b){ return a.at - b.at; })
+        .map(function(x){ return x.id; });
+      // 특정 팀과 함께 '전 팀'이 적혀 있으면 모든 팀 화면에 함께 보인다
+      var all = found.length > 0 && /전 팀|6개 팀|과 전체|과 전반/.test(label);
+      if (all) TEAMS.forEach(function(t){ if (found.indexOf(t.id) < 0) found.push(t.id); });
+      return { main: found[0] || COMMON.id, others: found.slice(1), all: all, guessed: false };
+    }
+    var score = {};
+    TEAMS.forEach(function(t){ score[t.id] = 0; });
+    scoreText(item.title, 3, score);
+    item.rows.forEach(function(r){
+      if (r.key === "링크") return;
+      scoreText(r.text, /영향|적용점|시사점|대응/.test(r.key) ? 1.5 : 1, score);
+    });
+    var order = TEAMS.map(function(t){ return t.id; }).sort(function(a, b){ return score[b] - score[a]; });
+    var top = score[order[0]];
+    if (top < 3) return { main: COMMON.id, others: [], guessed: true };
+    return { main: order[0], guessed: true,
+      others: order.slice(1).filter(function(id){ return score[id] >= 6 && score[id] >= top * 0.5; }).slice(0, 2) };
+  }
+
+  function parseBriefing(raw){
+    var out = { items: [], notes: [] }, type = null, item = null;
+    raw.replace(/\r\n?/g, "\n").split("\n").forEach(function(line){
+      var t = line.trim();
+      if (!t) return;
+      if (/^[━─=-]{5,}$/.test(t)) { item = null; return; }
+      var head = t.replace(/^\d+\.\s*/, "");
+      var hit = TYPES.filter(function(x){ return head.indexOf(x.mark) === 0; })[0];
+      if (hit) { type = hit; item = null; return; }
+      if (t.charAt(0) === "▶") {
+        item = { title: t.replace(/^▶\s*/, ""), type: type ? type.name : "동향", rows: [] };
+        out.items.push(item);
+        return;
+      }
+      if (!item) {
+        if (!/업무동향|^기준일|^\d{4}\.\s*\d+\.\s*\d+\.?\s*\(.\)$/.test(t)) out.notes.push(t);
+        return;
+      }
+      var m = t.match(/^[-•]\s*([^:：]{1,8}?)\s*[:：]\s*(.+)$/);
+      if (m && !/^https?$/.test(m[1])) item.rows.push({ key: m[1], text: m[2] });
+      else item.rows.push({ key: "", text: t.replace(/^[-•]\s*/, "") });
+    });
+    out.items.forEach(function(it){ it.team = assignTeams(it); });
+    return out;
+  }
+
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function putText(parent, text){
+    text.split(/(https?:\/\/[^\s<]+)/).forEach(function(part, i){
+      if (i % 2 === 0) { if (part) parent.appendChild(document.createTextNode(part)); return; }
+      var tail = (part.match(/[),.:;!?]+$/) || [""])[0];
+      var url = tail ? part.slice(0, -tail.length) : part;
+      var a = el("a", "", url);
+      a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      parent.appendChild(a);
+      if (tail) parent.appendChild(document.createTextNode(tail));
+    });
+  }
+  function teamOf(id){ return TEAMS.filter(function(t){ return t.id === id; })[0] || COMMON; }
+  function isMain(it, id){ return it.team.main === id; }
+  function isRelated(it, id){ return it.team.others.indexOf(id) >= 0; }
+
+  function itemNode(it, viewing){
+    var box = el("article", "item");
+    var tag = el("p", "tag", it.type);
+    var names = [it.team.main].concat(it.team.others)
+      .filter(function(id){ return id !== viewing && !(id === COMMON.id); })
+      .map(function(id){ return teamOf(id).name; });
+    if (it.team.all) names = ["전 팀"];
+    if (names.length) tag.appendChild(el("span", "", " · 관련 " + names.join(", ")));
+    if (it.team.guessed) tag.appendChild(el("span", "", " · 자동 분류"));
+    box.appendChild(tag);
+    box.appendChild(el("h3", "", it.title));
+    var dl = el("dl"), prev = null;
+    it.rows.forEach(function(r){
+      dl.appendChild(el("dt", "", r.key && r.key !== prev ? r.key : ""));
+      var dd = el("dd"); putText(dd, r.text); dl.appendChild(dd);
+      prev = r.key;
+    });
+    box.appendChild(dl);
+    return box;
+  }
+  function groupNode(title, items, viewing, hint){
+    var g = el("section", "group"), h = el("h2", "", title);
+    h.appendChild(el("span", "n", items.length + "건"));
+    g.appendChild(h);
+    if (hint) g.appendChild(el("p", "hint", hint));
+    items.forEach(function(it){ g.appendChild(itemNode(it, viewing)); });
+    return g;
+  }
+
+  // team: "all" 또는 팀 id
+  function renderBriefing(data, team, nav, content, onPick){
+    var items = data.items;
+    nav.textContent = "";
+    [{ id: "all", short: "전체" }].concat(TEAMS, [COMMON]).forEach(function(t){
+      var n = t.id === "all" ? items.length
+        : items.filter(function(it){ return isMain(it, t.id) || isRelated(it, t.id); }).length;
+      var b = el("button", n ? "" : "zero", t.short);
+      b.type = "button";
+      b.setAttribute("aria-pressed", t.id === team ? "true" : "false");
+      b.appendChild(el("span", "n", String(n)));
+      b.addEventListener("click", function(){ onPick(t.id); });
+      nav.appendChild(b);
+    });
+
+    content.textContent = "";
+    data.notes.forEach(function(t){ content.appendChild(el("p", "note", t)); });
+    if (team === "all") {
+      TEAMS.concat([COMMON]).forEach(function(t){
+        var mine = items.filter(function(it){ return isMain(it, t.id); });
+        if (mine.length) content.appendChild(groupNode(t.name, mine, t.id));
+      });
+      if (!items.length && !data.notes.length) content.appendChild(el("p", "empty", "실린 동향이 없습니다."));
+    } else {
+      var t = teamOf(team);
+      var main = items.filter(function(it){ return isMain(it, team); });
+      var rel = items.filter(function(it){ return isRelated(it, team); });
+      var com = team === COMMON.id ? [] : items.filter(function(it){ return isMain(it, COMMON.id); });
+      if (main.length) content.appendChild(groupNode(t.name, main, team));
+      else content.appendChild(el("p", "empty", "이날 " + t.name + " 소관으로 분류된 동향은 없습니다." +
+        (rel.length || com.length ? " 아래에서 함께 볼 동향을 확인하세요." : "")));
+      if (rel.length) content.appendChild(groupNode("함께 볼 동향", rel, team, "다른 팀 소관이지만 " + t.name + " 업무와도 관련된 동향입니다."));
+      if (com.length) content.appendChild(groupNode("과 공통", com, team));
+    }
+    if (items.some(function(it){ return it.team.guessed; }))
+      content.appendChild(el("p", "foot", "‘자동 분류’ 표시는 본문 핵심어로 소관 팀을 추정한 항목입니다. 실제 소관과 다를 수 있습니다."));
+  }
+  function readHash(){
+    var o = {};
+    location.hash.slice(1).split("&").forEach(function(p){ var kv = p.split("="); if (kv[1]) o[kv[0]] = decodeURIComponent(kv[1]); });
+    if (!TEAMS.concat([COMMON]).some(function(t){ return t.id === o.team; })) o.team = "all";
+    return o;
+  }
+  var rawBox = document.getElementById("raw"), nav = document.getElementById("teams"), content = document.getElementById("content");
+  var data = parseBriefing(rawBox.textContent), team = readHash().team;
+  // 항목을 하나도 읽지 못하면(형식이 달라진 날) 원문을 그대로 보여 준다
+  if (!data.items.length) return;
+  rawBox.style.display = "none";
+  nav.hidden = false;
+  function draw(){
+    renderBriefing(data, team, nav, content, function(id){
+      team = id;
+      try { history.replaceState(null, "", id === "all" ? "#" : "#team=" + id); } catch (e) {}
+      draw(); window.scrollTo(0, 0);
+    });
+  }
+  window.addEventListener("hashchange", function(){ team = readHash().team; draw(); });
+  draw();
+})();
+</script>
+</body>
+</html>
