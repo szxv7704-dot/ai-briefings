@@ -64,53 +64,112 @@
     .group{ border:0; padding:0; }
     .item{ break-inside:avoid; }
   }
-  .teams[hidden]{ display:none; }
-  .bar{ display:flex; gap:6px; margin:0 0 12px; }
-  .bar button, .share button{ min-height:44px; padding:8px 14px; background:var(--bg-raised); border:1px solid var(--rule); border-radius:3px; font-size:14.5px; }
-  .bar button:hover:not(:disabled), .share button:hover{ border-color:var(--accent); }
+  [hidden]{ display:none !important; }
+  .page{ max-width:1120px; }
+  .head{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 28px; margin-bottom:22px; }
+  .head h1{ margin:0; }
+  .search{ flex:0 1 420px; display:flex; gap:6px; margin:0; }
+  .search input{ flex:1; min-width:0; min-height:48px; padding:8px 14px; font:inherit; font-size:16px; color:var(--fg);
+                 background:var(--bg-raised); border:1px solid #8d8676; border-radius:3px; }
+  .search input::placeholder{ color:#6b6457; }
+  .plain, .bar button{ min-height:44px; padding:8px 14px; background:var(--bg-raised); border:1px solid var(--rule); border-radius:3px; font-size:14.5px; white-space:nowrap; }
+  .plain:hover, .bar button:hover:not(:disabled){ border-color:var(--accent); }
   .bar button:disabled{ opacity:.45; cursor:default; }
-  #dayBtn{ flex:1; font-weight:700; font-size:16px; font-variant-numeric:tabular-nums; }
-  .cal{ background:var(--bg-raised); border:1px solid var(--rule); border-radius:3px; padding:12px; margin:0 0 12px; }
-  .cal .top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-weight:700; }
-  .cal .top button{ min-width:44px; min-height:40px; background:none; border:1px solid var(--rule); border-radius:3px; }
-  .cal .grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:3px; text-align:center; font-size:14px; }
+
+  .modes{ display:flex; gap:28px; border-bottom:1px solid #b9ae92; margin-bottom:24px; }
+  .modes button{ min-height:50px; padding:8px 2px; margin-bottom:-1px; background:none; border:0; border-bottom:4px solid transparent;
+                 font-size:18px; font-weight:700; letter-spacing:-.02em; color:var(--fg-dim); }
+  .modes button:hover{ color:var(--fg); border-bottom-color:var(--rule); }
+  .modes button[aria-pressed="true"]{ color:var(--accent); border-bottom-color:var(--accent); }
+
+  .layout{ display:grid; grid-template-columns:280px minmax(0,1fr); gap:32px; align-items:start; }
+  .side{ position:sticky; top:20px; }
+  .bar{ display:grid; grid-template-columns:auto 1fr auto; gap:6px; margin-bottom:10px; }
+  .bar button{ padding:8px 10px; }
+  #dayBtn{ font-weight:700; font-size:15.5px; font-variant-numeric:tabular-nums; }
+  .cal{ background:var(--bg-raised); border:1px solid var(--rule); border-radius:3px; padding:10px; }
+  .cal .top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-weight:700; }
+  .cal .top button{ width:40px; min-height:36px; background:none; border:1px solid var(--rule); border-radius:3px; }
+  .cal .top button:disabled{ opacity:.4; cursor:default; }
+  .cal .grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:2px; text-align:center; font-size:14px; }
   .cal .grid span{ padding:4px 0; color:var(--fg-dim); }
-  .cal .grid button{ min-height:36px; border:1px solid transparent; border-radius:3px; background:none; font-weight:700; font-variant-numeric:tabular-nums; }
+  .cal .grid button{ min-height:36px; padding:0; border:1px solid transparent; border-radius:3px; background:none; font-weight:700; font-variant-numeric:tabular-nums; }
   .cal .grid button:hover:not(:disabled){ border-color:var(--accent); }
   .cal .grid button:disabled{ font-weight:400; color:#8d8676; cursor:default; }
   .cal .grid button[aria-current="date"]{ background:var(--accent); color:#fff; }
-  .share{ margin:0 0 14px; }
-  .search{ display:flex; gap:6px; margin:0 0 12px; }
-  .search input{ flex:1; min-width:0; min-height:46px; padding:8px 14px; font:inherit; font-size:16px; color:var(--fg);
-                 background:var(--bg-raised); border:1px solid #8d8676; border-radius:3px; }
-  .search input::placeholder{ color:#6b6457; }
-  .search button, .more, .day-link{ min-height:44px; padding:8px 14px; background:var(--bg-raised); border:1px solid var(--rule); border-radius:3px; font-size:14.5px; }
-  .search button:hover, .more:hover, .day-link:hover{ border-color:var(--accent); }
-  .found{ margin:0 0 12px; font-size:12pt; line-height:1.7; }
+
+  .side .teams{ position:static; display:flex; flex-direction:column; gap:0; padding:0; margin:0; background:var(--bg-raised); border:1px solid var(--rule); border-radius:3px; }
+  .side .teams button{ justify-content:space-between; min-height:48px; padding:10px 14px; font-size:15.5px; border:0; border-radius:0; border-top:1px solid var(--rule); background:none; }
+  .side .teams button:first-child{ border-top:0; }
+  .side .teams button:hover{ background:#f1ead7; }
+  .side .teams button[aria-pressed="true"]{ background:var(--accent); }
+
+  .title{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 16px; margin:0 0 14px; }
+  .title h2{ margin:0; font-size:22px; letter-spacing:-.02em; line-height:1.4; }
+  .title h2 .n{ font-weight:400; font-size:17px; color:var(--fg-dim); margin-left:6px; }
+  .tools{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:0 0 16px; }
+  .tools label{ display:flex; align-items:center; gap:8px; min-height:44px; font-size:15px; cursor:pointer; }
+  .tools input{ width:20px; height:20px; accent-color:var(--accent); margin:0; }
+  .loading{ font-size:14.5px; color:var(--fg-dim); margin:0 0 12px; }
+  .group h2 button{ padding:0; border:0; background:none; font-weight:700; text-decoration:underline; text-decoration-color:var(--rule); text-underline-offset:4px; font-variant-numeric:tabular-nums; }
+  .group h2 button:hover{ color:var(--accent); text-decoration-color:var(--accent); }
+  .item .tag .own{ color:var(--fg); font-weight:600; }
   .more{ display:block; width:100%; margin:4px 0 16px; }
-  .day-link{ min-height:36px; padding:4px 10px; margin:0 0 8px; font-weight:700; font-variant-numeric:tabular-nums; }
   mark{ background:#ffe27a; color:inherit; padding:0 1px; }
-  [hidden]{ display:none !important; }
+
+  @media (max-width:820px){
+    .layout{ grid-template-columns:minmax(0,1fr); gap:16px; }
+    .side{ position:static; }
+    .side .teams{ display:grid; grid-template-columns:repeat(4,1fr); gap:5px; background:none; border:0; }
+    .side .teams button{ justify-content:center; padding:6px 2px; font-size:14px; border:1px solid var(--rule); border-radius:3px; background:var(--bg-raised); }
+    .side .teams button:first-child{ border-top:1px solid var(--rule); }
+    .head{ margin-bottom:12px; }
+    .search{ flex:1 1 100%; min-width:0; max-width:100%; }
+    .modes{ gap:0; margin-bottom:16px; }
+    .modes button{ flex:1; font-size:17px; }
+  }
+  @media (max-width:520px){
+    .side .teams button{ font-size:13px; }
+    .title h2{ font-size:20px; }
+  }
+  @media print{ .side, .modes, .search, .tools, .more{ display:none !important; } .layout{ display:block; } }
 </style>
 </head>
 <body>
 <div class="page">
-  <h1>유초등특수교육과 업무동향</h1>
-  <p class="meta">매일 아침 새 동향이 올라옵니다.</p>
-  <form class="search" id="search" role="search">
-    <input type="search" id="q" placeholder="지난 동향 전체에서 검색 (예: 늘봄)" aria-label="지난 동향 전체에서 검색" autocomplete="off" enterkeyhint="search">
-    <button type="button" id="close" hidden>검색 닫기</button>
-  </form>
-  <div class="bar" id="bar">
-    <button type="button" id="prev">이전 날</button>
-    <button type="button" id="dayBtn" aria-expanded="false" aria-controls="cal">불러오는 중</button>
-    <button type="button" id="next">다음 날</button>
+  <header class="head">
+    <h1>유초등특수교육과 업무동향</h1>
+    <form class="search" id="search" role="search">
+      <input type="search" id="q" placeholder="전체 기간 검색 (예: 늘봄)" aria-label="전체 기간 검색" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="plain" id="close" hidden>검색 닫기</button>
+    </form>
+  </header>
+  <nav class="modes" aria-label="보기 방식">
+    <button type="button" id="modeDate">날짜별로 보기</button>
+    <button type="button" id="modeTeam">팀별로 보기</button>
+  </nav>
+  <div class="layout">
+    <aside class="side">
+      <div id="datePanel">
+        <div class="bar">
+          <button type="button" id="prev">이전</button>
+          <button type="button" id="dayBtn" aria-controls="cal">불러오는 중</button>
+          <button type="button" id="next">다음</button>
+        </div>
+        <div class="cal" id="cal" hidden></div>
+      </div>
+      <nav class="teams" id="teams" aria-label="팀 고르기" hidden></nav>
+    </aside>
+    <div>
+      <div class="title"><h2 id="heading" role="status">동향을 불러오고 있습니다</h2></div>
+      <div class="tools" id="tools" hidden>
+        <label><input type="checkbox" id="ownOnly"> 소관 동향만 보기</label>
+        <button type="button" class="plain" id="copy">이 팀 링크 복사</button>
+      </div>
+      <p class="loading" id="loading" hidden>지난 동향을 더 불러오고 있습니다.</p>
+      <main id="content"></main>
+    </div>
   </div>
-  <div class="cal" id="cal" hidden></div>
-  <nav class="teams" id="teams" aria-label="팀별 보기" hidden></nav>
-  <div class="share" id="share" hidden><button type="button" id="copy"></button></div>
-  <p class="found" id="found" role="status" hidden></p>
-  <main id="content"><p class="empty">동향을 불러오고 있습니다.</p></main>
 </div>
 <script>
 (function(){
@@ -162,6 +221,9 @@
         .map(function(x){ return x.id; });
       // 특정 팀과 함께 '전 팀'이 적혀 있으면 모든 팀 화면에 함께 보인다
       var all = found.length > 0 && /전 팀|6개 팀|과 전체|과 전반/.test(label);
+      // '전 팀 공통(…팀, …팀)'처럼 전 팀이 먼저 나오면 과 공통이다
+      if (all && label.search(/전 팀|6개 팀|과 전체|과 전반/) < label.search(new RegExp(TEAMS.map(function(t){ return t.re.source; }).join("|"))))
+        return { main: COMMON.id, others: [], all: true, guessed: false };
       if (all) TEAMS.forEach(function(t){ if (found.indexOf(t.id) < 0) found.push(t.id); });
       return { main: found[0] || COMMON.id, others: found.slice(1), all: all, guessed: false };
     }
@@ -233,13 +295,18 @@
   function isMain(it, id){ return it.team.main === id; }
   function isRelated(it, id){ return it.team.others.indexOf(id) >= 0; }
 
-  function itemNode(it, viewing, mark){
+  function itemNode(it, viewing, mark, showMain){
     var box = el("article", "item");
     var tag = el("p", "tag", it.type);
     var names = [it.team.main].concat(it.team.others)
       .filter(function(id){ return id !== viewing && !(id === COMMON.id); })
       .map(function(id){ return teamOf(id).name; });
     if (it.team.all) names = ["전 팀"];
+    if (showMain && it.team.main !== viewing) {
+      // 소관 팀을 따로 밝히는 화면(날짜별·팀별·검색)
+      tag.appendChild(el("span", "own", " · " + (it.team.main === COMMON.id ? COMMON.name : "소관 " + teamOf(it.team.main).name)));
+      if (!it.team.all) names = names.filter(function(n){ return n !== teamOf(it.team.main).name; });
+    }
     if (names.length) tag.appendChild(el("span", "", " · 관련 " + names.join(", ")));
     if (it.team.guessed) tag.appendChild(el("span", "", " · 자동 분류"));
     box.appendChild(tag);
@@ -311,9 +378,12 @@
   var REPO = "szxv7704-dot/ai-briefings", BRANCH = "work-trend-log", FIRST_DAY = "2026-07-30";
   var RAW = "https://raw.githubusercontent.com/" + REPO + "/" + BRANCH + "/briefings/";
   var LIST = "https://api.github.com/repos/" + REPO + "/git/trees/" + BRANCH + ":briefings";
-  var CACHE_KEY = "work-trend-days", CACHE_MS = 15 * 60 * 1000;
+  var CACHE_KEY = "work-trend-days", CACHE_MS = 15 * 60 * 1000, TEAM_KEY = "work-trend-team";
   var $ = function(id){ return document.getElementById(id); };
-  var days = [], day = null, team = "all", month = null, cache = {}, ticket = 0;
+  var days = [], day = null, month = null, cache = {}, ticket = 0;
+  // mode: date(날짜별) | team(팀별). query가 있으면 검색 화면이고, 닫으면 원래 mode로 돌아간다.
+  var mode = "date", team = "", query = "", queryTeam = "all", limit = 0, PAGE = 20;
+  var archive = null, waiting = 0, broken = 0;
 
   function kstToday(){ return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
   function shift(d, n){ return new Date(Date.parse(d + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10); }
@@ -348,9 +418,6 @@
     }).then(function(t){ return cache[d] = parseBriefing(t); });
   }
 
-  // ---------- 검색 ----------
-  var query = "", limit = 0, PAGE = 20, archive = null, waiting = 0, broken = 0;
-
   // 한 달 치를 한 번에 받는다. 버셀 묶음이 안 되면 깃허브에서 하루씩 받는다.
   function loadMonth(m){
     return fetch("/api/archive?month=" + m).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -364,116 +431,179 @@
         return Promise.all([step(), step(), step(), step()]);
       });
   }
+  // 최근 달부터 차례로 받아, 받는 대로 팀별·검색 화면에 더한다
   function loadArchive(){
     if (archive) return;
     archive = true; broken = 0;
     var months = days.map(function(d){ return d.slice(0, 7); }).filter(function(m, i, a){ return a.indexOf(m) === i; }).reverse();
     waiting = months.length;
-    // 최근 달부터 차례로 받아, 받는 대로 결과에 더한다
     (function step(){
       var m = months.shift();
       if (!m) { if (broken) archive = null; return; }
-      loadMonth(m).then(function(){ waiting--; if (query) drawSearch(); step(); });
+      loadMonth(m).then(function(){ waiting--; if (query || mode === "team") draw(); step(); });
     })();
   }
+  function allItems(){
+    var out = [];
+    Object.keys(cache).sort().reverse().forEach(function(d){ cache[d].items.forEach(function(it){ it.day = d; out.push(it); }); });
+    return out;
+  }
+  function belongs(it, id, ownOnly){ return isMain(it, id) || (!ownOnly && (isRelated(it, id) || !!it.team.all)); }
   // 띄어쓰기가 달라도 찾는다(유보통합 = 유보 통합). 낱말이 여럿이면 모두 들어간 동향만 찾는다.
   function wordPattern(w){
     return Array.from(w).map(function(c){ return c.replace(/[.*+?^${}()|[\]\\\/-]/g, "\\$&"); }).join("\\s*");
   }
-  function drawSearch(){
-    var words = query.split(/\s+/).filter(Boolean).map(wordPattern);
-    var tests = words.map(function(w){ return new RegExp(w, "i"); });
-    var mark = new RegExp("(" + words.join("|") + ")", "gi");
-    var hits = [];
-    Object.keys(cache).sort().reverse().forEach(function(d){
-      cache[d].items.forEach(function(it){
-        if (it.hay == null) it.hay = it.title + "\n" + it.rows.filter(function(r){ return r.key !== "링크"; }).map(function(r){ return r.text; }).join("\n");
-        if (tests.every(function(t){ return t.test(it.hay); })) { it.day = d; hits.push(it); }
-      });
-    });
-    $("bar").hidden = $("cal").hidden = $("share").hidden = true;
-    $("close").hidden = $("found").hidden = $("teams").hidden = false;
-    drawNav(hits, team, $("teams"), function(id){ team = id; limit = PAGE; saveHash(); drawSearch(); window.scrollTo(0, 0); });
-    var shown = team === "all" ? hits : hits.filter(function(it){ return isMain(it, team) || isRelated(it, team); });
-    var name = team === "all" ? "" : teamOf(team).name + " ";
-    $("found").textContent = "‘" + query + "’ 검색 결과 " + name + shown.length + "건, 최신순" +
-      (waiting ? " (지난 동향을 더 찾고 있습니다)" : "") + (broken && !waiting ? " (일부 날짜를 불러오지 못해 빠진 결과가 있을 수 있습니다)" : "");
-    var box = $("content"); box.textContent = "";
-    if (!shown.length) {
-      if (!waiting) box.appendChild(el("p", "empty", hits.length ? name + "동향에는 없습니다. ‘전체’를 누르면 다른 팀 결과를 볼 수 있습니다."
-        : "검색어가 들어간 동향이 없습니다. 더 짧은 낱말로 찾아 보세요."));
-      return;
-    }
-    var g = el("section", "group");
-    shown.slice(0, limit).forEach(function(it, i){
-      var node = itemNode(it, null, mark), b = el("button", "day-link", label(it.day));
-      if (!i) node.style.borderTop = "0";
-      b.type = "button"; b.title = "이날 동향 모두 보기";
-      b.onclick = function(){ endSearch(it.day); };
-      node.insertBefore(b, node.firstChild);
-      g.appendChild(node);
-    });
-    box.appendChild(g);
-    if (shown.length > limit) {
-      var more = el("button", "more", "더 보기 (남은 " + (shown.length - limit) + "건)");
-      more.type = "button"; more.onclick = function(){ limit += PAGE; drawSearch(); };
-      box.appendChild(more);
-    }
-    if (shown.some(function(it){ return it.team.guessed; }))
-      box.appendChild(el("p", "foot", "‘자동 분류’ 표시는 본문 핵심어로 소관 팀을 추정한 항목입니다. 실제 소관과 다를 수 있습니다."));
+
+  // ---------- 주소: #date=날짜 / #team=팀 / #q=검색어&team=팀 ----------
+  function hashNow(){
+    if (query) return "#q=" + encodeURIComponent(query) + (queryTeam !== "all" ? "&team=" + queryTeam : "");
+    if (mode === "team") return team ? "#team=" + team : "#view=team";
+    return day && day !== days[days.length - 1] ? "#date=" + day : "#";
   }
-  function startSearch(text){
-    query = text; limit = PAGE; ticket++;
-    loadArchive(); saveHash(); drawSearch();
+  function saveHash(replace){
+    var h = hashNow();
+    if (h === (location.hash || "#")) return;
+    try { history[replace ? "replaceState" : "pushState"](null, "", h); } catch (e) {}
   }
-  function endSearch(d){
-    query = ""; $("q").value = "";
-    $("close").hidden = $("found").hidden = true; $("bar").hidden = false;
-    toggleCal(!narrow());
-    show(d || day || days[days.length - 1], 0);
-    window.scrollTo(0, 0);
+  function route(){
+    var h = readHash();
+    query = (h.q || "").trim(); $("q").value = query; limit = PAGE;
+    if (query) { queryTeam = h.team; loadArchive(); draw(); return; }
+    if (h.team !== "all" || h.view === "team") { mode = "team"; team = h.team !== "all" ? h.team : remembered(); loadArchive(); draw(); return; }
+    mode = "date";
+    if (/^\d{4}-\d\d-\d\d$/.test(h.date || "")) show(h.date, 0); else show(days[days.length - 1], 7);
+  }
+  function remembered(){
+    var t = ""; try { t = localStorage.getItem(TEAM_KEY) || ""; } catch (e) {}
+    return TEAMS.concat([COMMON]).some(function(x){ return x.id === t; }) ? t : "";
   }
 
-  function saveHash(){
-    var p = [];
-    if (query) p.push("q=" + encodeURIComponent(query));
-    else if (day !== days[days.length - 1]) p.push("date=" + day);
-    if (team !== "all") p.push("team=" + team);
-    try { history.replaceState(null, "", "#" + p.join("&")); } catch (e) {}
+  // ---------- 화면 ----------
+  function heading(text, n){
+    $("heading").textContent = text;
+    if (n != null) $("heading").appendChild(el("span", "n", n + "건"));
   }
-  function draw(data){
-    $("teams").hidden = false;
-    renderBriefing(data, team, $("teams"), $("content"), function(id){ team = id; saveHash(); draw(data); window.scrollTo(0, 0); });
+  function message(text){ $("content").textContent = ""; $("content").appendChild(el("p", "empty", text)); }
+  function guessNote(box, items){
+    if (items.some(function(it){ return it.team.guessed; }))
+      box.appendChild(el("p", "foot", "‘자동 분류’ 표시는 본문 핵심어로 소관 팀을 추정한 항목입니다. 실제 소관과 다를 수 있습니다."));
+  }
+  function teamButtons(list, picked, count, onPick){
+    var nav = $("teams"); nav.textContent = "";
+    list.forEach(function(t){
+      var b = el("button", "", t.short); b.type = "button";
+      b.setAttribute("aria-pressed", String(t.id === picked));
+      if (!waiting) b.appendChild(el("span", "n", String(count(t.id))));
+      b.onclick = function(){ onPick(t.id); };
+      nav.appendChild(b);
+    });
+  }
+  // 날짜 제목 아래에 그날 동향을 모아 최신순으로 늘어놓는다
+  function drawByDay(items, viewing, mark){
+    var box = $("content"), g = null, last = null;
+    box.textContent = "";
+    items.slice(0, limit).forEach(function(it){
+      if (it.day !== last) {
+        last = it.day;
+        g = el("section", "group");
+        var h = el("h2"), b = el("button", "", label(it.day)), d = it.day;
+        b.type = "button"; b.title = "이날 동향 모두 보기";
+        b.onclick = function(){ goDate(d); };
+        h.appendChild(b); g.appendChild(h); box.appendChild(g);
+      }
+      g.appendChild(itemNode(it, viewing, mark, true));
+    });
+    if (items.length > limit) {
+      var more = el("button", "plain more", "더 보기 (남은 " + (items.length - limit) + "건)");
+      more.type = "button"; more.onclick = function(){ limit += PAGE; draw(); };
+      box.appendChild(more);
+    }
+    guessNote(box, items);
+  }
+  function draw(){
+    var searching = !!query, byTeam = !searching && mode === "team", byDate = !searching && mode === "date";
+    $("modeDate").setAttribute("aria-pressed", String(byDate));
+    $("modeTeam").setAttribute("aria-pressed", String(byTeam));
+    $("close").hidden = !searching;
+    $("datePanel").hidden = !byDate;
+    $("teams").hidden = byDate;
+    $("tools").hidden = !(byTeam && team);
+    $("loading").hidden = byDate || (byTeam && !team) || !(waiting || broken);
+    $("loading").textContent = waiting ? "지난 동향을 더 불러오고 있습니다." : "일부 날짜를 불러오지 못해 빠진 동향이 있을 수 있습니다. 새로고침해 주세요.";
+    if (searching) drawSearch(); else if (byTeam) drawTeam(); else drawDate();
+  }
+  function drawDate(){
+    var data = cache[day];
+    if (!data) return;
+    heading(label(day) + " 업무동향", data.items.length);
+    var box = $("content"); box.textContent = "";
+    data.notes.forEach(function(t){ box.appendChild(el("p", "note", t)); });
+    TYPES.map(function(t){ return t.name; }).concat(["동향"]).forEach(function(name){
+      var list = data.items.filter(function(it){ return it.type === name; });
+      if (!list.length) return;
+      var g = el("section", "group"), h = el("h2", "", name);
+      h.appendChild(el("span", "n", list.length + "건")); g.appendChild(h);
+      list.forEach(function(it){
+        var node = itemNode(it, null, null, true), tag = node.querySelector(".tag");
+        // 갈래 이름은 묶음 제목에 이미 있으므로 팀만 남긴다
+        tag.removeChild(tag.firstChild);
+        tag.firstChild.textContent = tag.firstChild.textContent.replace(/^ · /, "");
+        g.appendChild(node);
+      });
+      box.appendChild(g);
+    });
+    if (!data.items.length && !data.notes.length) box.appendChild(el("p", "empty", "실린 동향이 없습니다."));
+    guessNote(box, data.items);
     var p = el("p", "foot"), a = el("a", "", "GitHub에서 원문 보기");
     a.href = "https://github.com/" + REPO + "/blob/" + BRANCH + "/briefings/" + encodeURIComponent("업무동향_" + day + ".txt");
     a.target = "_blank"; a.rel = "noopener noreferrer";
-    p.appendChild(a); $("content").appendChild(p);
-    $("share").hidden = team === "all";
-    $("copy").textContent = teamOf(team).name + " 화면 링크 복사";
+    p.appendChild(a); box.appendChild(p);
   }
-  function message(text){
-    $("teams").hidden = true; $("share").hidden = true;
-    $("content").textContent = "";
-    $("content").appendChild(el("p", "empty", text));
+  function drawTeam(){
+    var own = $("ownOnly").checked, items = allItems();
+    teamButtons(TEAMS.concat([COMMON]), team, function(id){ return items.filter(function(it){ return belongs(it, id, own); }).length; }, goTeam);
+    if (!team) { heading("팀별 업무동향"); message("볼 팀을 골라 주세요. 다음부터는 고른 팀이 바로 열립니다."); return; }
+    var list = items.filter(function(it){ return belongs(it, team, own); });
+    heading(teamOf(team).name + " 업무동향", waiting ? null : list.length);
+    if (!list.length) { if (!waiting) message("실린 동향이 없습니다."); else $("content").textContent = ""; return; }
+    drawByDay(list, team);
   }
+  function drawSearch(){
+    var words = query.split(/\s+/).filter(Boolean).map(wordPattern);
+    var tests = words.map(function(w){ return new RegExp(w, "i"); });
+    var hits = allItems().filter(function(it){
+      if (it.hay == null) it.hay = it.title + "\n" + it.rows.filter(function(r){ return r.key !== "링크"; }).map(function(r){ return r.text; }).join("\n");
+      return tests.every(function(t){ return t.test(it.hay); });
+    });
+    teamButtons([{ id: "all", short: "전체" }].concat(TEAMS, [COMMON]), queryTeam,
+      function(id){ return id === "all" ? hits.length : hits.filter(function(it){ return belongs(it, id); }).length; },
+      function(id){ queryTeam = id; limit = PAGE; saveHash(true); draw(); window.scrollTo(0, 0); });
+    var list = queryTeam === "all" ? hits : hits.filter(function(it){ return belongs(it, queryTeam); });
+    heading("‘" + query + "’ 검색 결과" + (queryTeam === "all" ? "" : " · " + teamOf(queryTeam).name), waiting ? null : list.length);
+    if (list.length) drawByDay(list, null, new RegExp("(" + words.join("|") + ")", "gi"));
+    else if (waiting) $("content").textContent = "";
+    else message(hits.length ? "이 팀 동향에는 없습니다. ‘전체’를 누르면 다른 팀 결과를 볼 수 있습니다." : "검색어가 들어간 동향이 없습니다. 더 짧은 낱말로 찾아 보세요.");
+  }
+
+  // ---------- 날짜 ----------
   function show(d, tries){
     var mine = ++ticket;
-    day = d; month = d.slice(0, 7);
+    mode = "date"; day = d; month = d.slice(0, 7);
     $("dayBtn").textContent = label(d);
     var i = days.indexOf(d);
     $("prev").disabled = i <= 0; $("next").disabled = i < 0 || i >= days.length - 1;
-    drawCal();
-    loadBriefing(d).then(function(data){
-      if (mine === ticket) { saveHash(); draw(data); }
+    drawCal(); draw();
+    if (!cache[d]) { heading(label(d) + " 업무동향"); message("불러오고 있습니다."); }
+    loadBriefing(d).then(function(){
+      if (mine === ticket && mode === "date" && !query) { saveHash(true); draw(); }
     }).catch(function(e){
-      if (mine !== ticket) return;
-      // 목록을 추정으로 만든 경우, 아직 올라오지 않은 최신 날짜는 하루씩 되짚는다
+      if (mine !== ticket || mode !== "date" || query) return;
+      // 날짜 목록을 추정으로 만든 경우, 아직 올라오지 않은 최신 날짜는 하루씩 되짚는다
       if (e.missing && days.unsure && tries > 0) { days.pop(); show(days[days.length - 1], tries - 1); return; }
-      message(e.missing ? label(d) + " 동향은 없습니다. 다른 날짜를 골라 주세요."
+      message(e.missing ? "이날 동향은 없습니다. 다른 날짜를 골라 주세요."
                         : "동향을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로고침해 주세요. 내부망에서는 매일 만들어지는 HTML 파일로 볼 수 있습니다.");
     });
   }
-
   function drawCal(){
     var box = $("cal"); box.textContent = "";
     var y = +month.slice(0, 4), m = +month.slice(5);
@@ -492,45 +622,54 @@
       var d = month + "-" + (n < 10 ? "0" : "") + n, b = el("button", "", String(n));
       b.type = "button"; b.disabled = days.indexOf(d) < 0;
       if (d === day) b.setAttribute("aria-current", "date");
-      b.onclick = function(){ if (narrow()) toggleCal(false); show(d, 0); };
+      b.onclick = function(){ if (narrow()) toggleCal(false); goDate(d); };
       grid.appendChild(b);
     })(n);
     box.appendChild(top); box.appendChild(grid);
   }
-  function narrow(){ return window.innerWidth <= 520; }
+  function narrow(){ return window.innerWidth <= 820; }
   function toggleCal(open){ $("cal").hidden = !open; $("dayBtn").setAttribute("aria-expanded", String(open)); }
 
+  // ---------- 이동 ----------
+  function leaveSearch(){ clearTimeout(typing); query = ""; $("q").value = ""; }
+  function goDate(d){ leaveSearch(); mode = "date"; day = d; saveHash(); show(d, 0); window.scrollTo(0, 0); }
+  function goTeam(id){
+    leaveSearch(); mode = "team"; team = id; limit = PAGE; ticket++;
+    try { if (id) localStorage.setItem(TEAM_KEY, id); } catch (e) {}
+    saveHash(); loadArchive(); draw(); window.scrollTo(0, 0);
+  }
+  $("modeDate").onclick = function(){ if (days.length) goDate(day || days[days.length - 1]); };
+  $("modeTeam").onclick = function(){ if (days.length) goTeam(team || remembered()); };
   $("dayBtn").onclick = function(){ if (day) toggleCal($("cal").hidden); };
-  $("prev").onclick = function(){ show(days[days.indexOf(day) - 1], 0); };
-  $("next").onclick = function(){ show(days[days.indexOf(day) + 1], 0); };
-  // 날짜 없이 팀만 담은 링크라서, 받은 사람은 열 때마다 최신 동향을 본다
+  $("prev").onclick = function(){ goDate(days[days.indexOf(day) - 1]); };
+  $("next").onclick = function(){ goDate(days[days.indexOf(day) + 1]); };
+  $("ownOnly").onchange = function(){ limit = PAGE; draw(); };
   $("copy").onclick = function(){
     var url = location.href.split("#")[0] + "#team=" + team, btn = this;
-    function done(){ btn.textContent = "복사했습니다"; setTimeout(function(){ btn.textContent = teamOf(team).name + " 화면 링크 복사"; }, 1800); }
+    function done(){ btn.textContent = "복사했습니다"; setTimeout(function(){ btn.textContent = "이 팀 링크 복사"; }, 1800); }
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function(){ prompt("아래 주소를 복사하세요.", url); });
     else prompt("아래 주소를 복사하세요.", url);
   };
-  function fromHash(){
-    var h = readHash(); team = h.team;
-    if (h.q) { $("q").value = h.q; startSearch(h.q); return; }
-    if (query) { query = ""; $("q").value = ""; $("close").hidden = $("found").hidden = true; $("bar").hidden = false; toggleCal(!narrow()); }
-    if (/^\d{4}-\d\d-\d\d$/.test(h.date || "")) show(h.date, 0);
-    else show(days[days.length - 1], 7);
-  }
-  window.addEventListener("hashchange", fromHash);
-  $("prev").disabled = $("next").disabled = true;
-  loadDays().then(function(list){ days = list; fromHash(); if (!query && !narrow()) toggleCal(true); });
+
   var typing = null;
+  function closeSearch(){ if (mode === "team") goTeam(team); else goDate(day || days[days.length - 1]); }
   function fromInput(){
     clearTimeout(typing);
-    if (!days.length) return;
     var text = $("q").value.trim();
-    if (text === query) return;
-    if (text) startSearch(text); else endSearch();
+    if (!days.length || text === query) return;
+    if (!text) { closeSearch(); return; }
+    var first = !query;
+    query = text; limit = PAGE; ticket++;
+    if (first) queryTeam = "all";
+    saveHash(!first); loadArchive(); draw();
   }
   $("q").addEventListener("input", function(){ clearTimeout(typing); typing = setTimeout(fromInput, 300); });
   $("search").addEventListener("submit", function(e){ e.preventDefault(); fromInput(); $("q").blur(); });
-  $("close").onclick = function(){ endSearch(); };
+  $("close").onclick = closeSearch;
+  window.addEventListener("popstate", function(){ if (days.length) route(); });
+  $("prev").disabled = $("next").disabled = true;
+  toggleCal(false);
+  loadDays().then(function(list){ days = list; if (!narrow()) toggleCal(true); route(); });
 })();
 </script>
 </body>
